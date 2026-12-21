@@ -1,1 +1,364 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f9ff">
+
+    <title>CampusConnect | Gursharan Kaur</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f9ff;
+            color: #18233b;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1050px, 90%);
+            margin: auto;
+        }
+
+        header {
+            height: 78px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6eaf4;
+        }
+
+        .brand {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #18233b;
+        }
+
+        .brand span {
+            color: #6479ed;
+        }
+
+        .back-link {
+            color: #5277ee;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .hero {
+            padding: 85px 0 65px;
+        }
+
+        .label {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 30px;
+            color: #5277ee;
+            background: #edf1ff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        h1 {
+            margin-top: 22px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(42px, 7vw, 70px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        h1 span {
+            background: linear-gradient(100deg, #5277ee, #9272e9, #43b8cf);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            max-width: 720px;
+            margin-top: 20px;
+            color: #68758d;
+            font-size: 16px;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 38px;
+        }
+
+        .info-card {
+            padding: 20px;
+            border: 1px solid #e6eaf4;
+            border-radius: 14px;
+            background: white;
+        }
+
+        .info-card strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .info-card span {
+            color: #68758d;
+            font-size: 12px;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .section h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 29px;
+            margin-bottom: 16px;
+        }
+
+        .section p {
+            color: #68758d;
+            font-size: 14px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 23px;
+        }
+
+        .feature {
+            background: white;
+            border: 1px solid #e6eaf4;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .feature h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .feature p {
+            font-size: 13px;
+        }
+
+        .resource-panel {
+            margin: 30px 0 80px;
+            padding: 32px;
+            border: 1px solid #e6eaf4;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #edf1ff, #f3efff, #eaf8fb);
+        }
+
+        .resource-panel h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 27px;
+        }
+
+        .resource-panel > p {
+            color: #68758d;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+        .primary {
+            color: white;
+            background: linear-gradient(110deg, #5277ee, #9272e9);
+        }
+
+        .secondary {
+            color: #5277ee;
+            background: white;
+            border: 1px solid #dce3fa;
+        }
+
+        footer {
+            padding: 28px 5%;
+            text-align: center;
+            border-top: 1px solid #e6eaf4;
+            color: #68758d;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .info, .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .resource-panel {
+                padding: 23px;
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="container">
+        <a href="../" class="brand">Gursharan<span>.</span></a>
+        <a href="../" class="back-link">← Back to Portfolio</a>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="label">FEATURED ACADEMIC PROJECT</span>
+
+            <h1>Campus<span>Connect</span></h1>
+
+            <p class="subtitle">
+                A Centralized Campus Communication and Student Management System.
+                A college-focused project designed to bring campus communication
+                and student-related activities together in one platform.
+            </p>
+
+            <div class="info">
+                <div class="info-card">
+                    <strong>Gursharan Kaur</strong>
+                    <span>Project Student</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>Computer Science & Engineering</strong>
+                    <span>Department</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>GNDEC Ludhiana</strong>
+                    <span>Institution</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Project Overview</h2>
+            <p>
+                CampusConnect is an academic web application focused on
+                organizing campus-related information and student interaction.
+                Its purpose is to provide a centralized place for relevant
+                college activities and communication.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Project Information</h2>
+
+            <div class="feature-grid">
+                <article class="feature">
+                    <h3>Project Documentation</h3>
+                    <p>
+                        The project report explains the project background,
+                        requirements, design and implementation.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <h3>Source Code</h3>
+                    <p>
+                        Browse the project source files and inspect the
+                        available implementation.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <h3>Project Archive</h3>
+                    <p>
+                        Download the ZIP archive containing the project files.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <h3>Academic Presentation</h3>
+                    <p>
+                        This page provides a single place for teachers to
+                        access the project documentation and source.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="resource-panel">
+            <h2>Explore CampusConnect</h2>
+            <p>
+                Access the project report, download the source code,
+                or browse the individual project files.
+            </p>
+
+            <div class="buttons">
+                <a class="button primary"
+                   href="../project-report/CampusConnect_Final.pdf"
+                   target="_blank" rel="noopener">
+                    View Project Report ↗
+                </a>
+
+                <a class="button secondary"
+                   href="CampusConnect_Source.zip"
+                   download>
+                    Download Project ZIP ↓
+                </a>
+
+                <a class="button secondary"
+                   href="source/">
+                    Browse Source Code →
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        CampusConnect | Academic Project by Gursharan Kaur
+        <br>
+        Guru Nanak Dev Engineering College, Ludhiana
+    </footer>
+
+</body>
+</html>
