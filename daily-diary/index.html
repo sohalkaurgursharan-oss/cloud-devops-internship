@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Daily Training Diary | Gursharan Kaur</title>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    .diary-header {
+      padding: 55px 0 35px;
+      background: linear-gradient(135deg, #14243a, #102c32);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .diary-header h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      margin: 12px 0;
+    }
+
+    .diary-header p {
+      color: var(--muted);
+    }
+
+    .diary-container {
+      max-width: 900px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .diary-content {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(20px, 5vw, 45px);
+      overflow-wrap: anywhere;
+    }
+
+    .diary-content h1 {
+      font-size: 30px;
+      margin: 25px 0 15px;
+      color: var(--accent);
+    }
+
+    .diary-content h2 {
+      font-size: 24px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin: 35px 0 18px;
+    }
+
+    .diary-content h3 {
+      font-size: 19px;
+      margin: 25px 0 12px;
+      color: var(--blue);
+    }
+
+    .diary-content p,
+    .diary-content li {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .diary-content ul,
+    .diary-content ol {
+      padding-left: 25px;
+    }
+
+    .diary-content strong {
+      color: var(--text);
+    }
+
+    .diary-content blockquote {
+      border-left: 4px solid var(--accent);
+      padding: 12px 18px;
+      background: var(--panel-light);
+      margin: 20px 0;
+    }
+
+    .diary-content code {
+      background: #09101d;
+      color: var(--accent);
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+
+    .diary-content table {
+      display: block;
+      overflow-x: auto;
+      border-collapse: collapse;
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    .diary-content th,
+    .diary-content td {
+      border: 1px solid var(--border);
+      padding: 11px;
+      text-align: left;
+    }
+
+    .diary-content th {
+      background: var(--panel-light);
+      color: var(--accent);
+    }
+
+    .diary-content hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 25px 0;
+    }
+
+    .loading {
+      text-align: center;
+      color: var(--accent);
+      padding: 50px 10px;
+    }
+
+    .error {
+      color: #ff9d9d;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="diary-header">
+    <div class="container">
+      <span class="tag">📘 INDUSTRIAL TRAINING</span>
+
+      <h1>My Daily Training Diary</h1>
+
+      <p>
+        Gursharan Kaur | Cloud Computing & DevOps
+      </p>
+
+      <p>
+        30 June 2026 – 25 July 2026
+      </p>
+
+      <a href="../index.html" class="back-button">
+        ← Back to Portfolio
+      </a>
+    </div>
+  </header>
+
+  <main class="diary-container">
+    <article class="diary-content" id="diaryContent">
+      <div class="loading">
+        Loading your daily training diary...
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <h3>Gursharan Kaur</h3>
+      <p>Cloud Computing & DevOps Internship</p>
+      <p>GNDEC Ludhiana | 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+  <script>
+    const diaryContent = document.getElementById("diaryContent");
+
+    async function loadDiary() {
+      try {
+        const response = await fetch("./DAILY_DIARY.md");
+
+        if (!response.ok) {
+          throw new Error("Diary file could not be found.");
+        }
+
+        const markdown = await response.text();
+
+        marked.setOptions({
+          gfm: true,
+          breaks: true
+        });
+
+        const html = marked.parse(markdown);
+
+        diaryContent.innerHTML = DOMPurify.sanitize(html);
+
+      } catch (error) {
+        diaryContent.innerHTML = `
+          <div class="error">
+            <h2>Unable to load the diary</h2>
+            <p>Please check whether DAILY_DIARY.md exists
+            inside the daily-diary folder.</p>
+            <a href="./DAILY_DIARY.md" class="btn primary">
+              Open Original Diary
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    loadDiary();
+  </script>
+
+</body>
+</html>
