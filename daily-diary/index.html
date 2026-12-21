@@ -2,217 +2,327 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f9ff">
+    <title>Daily Internship Diary | Gursharan Kaur</title>
 
-  <title>Daily Training Diary | Gursharan Kaur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css">
 
-  <style>
-    .diary-header {
-      padding: 55px 0 35px;
-      background: linear-gradient(135deg, #14243a, #102c32);
-      border-bottom: 1px solid var(--border);
-    }
+    <style>
+        .diary-header {
+            padding: 65px 0 35px;
+        }
 
-    .diary-header h1 {
-      font-size: clamp(30px, 5vw, 45px);
-      margin: 12px 0;
-    }
+        .diary-header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.15;
+            margin: 12px 0;
+        }
 
-    .diary-header p {
-      color: var(--muted);
-    }
+        .diary-header h1 span {
+            background: linear-gradient(100deg, #5277ee, #9272e9, #43b8cf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
-    .diary-container {
-      max-width: 900px;
-      margin: 45px auto;
-      padding: 0 20px;
-    }
+        .diary-header p {
+            color: #68758d;
+            max-width: 700px;
+            font-size: 14px;
+        }
 
-    .diary-content {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: clamp(20px, 5vw, 45px);
-      overflow-wrap: anywhere;
-    }
+        .diary-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
 
-    .diary-content h1 {
-      font-size: 30px;
-      margin: 25px 0 15px;
-      color: var(--accent);
-    }
+        .diary-meta span {
+            background: white;
+            border: 1px solid #e6eaf4;
+            border-radius: 9px;
+            padding: 8px 12px;
+            color: #68758d;
+            font-size: 12px;
+            font-weight: 600;
+        }
 
-    .diary-content h2 {
-      font-size: 24px;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin: 35px 0 18px;
-    }
+        .diary-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 230px;
+            align-items: start;
+            gap: 25px;
+            padding-bottom: 75px;
+        }
 
-    .diary-content h3 {
-      font-size: 19px;
-      margin: 25px 0 12px;
-      color: var(--blue);
-    }
+        .diary-document {
+            min-width: 0;
+            background: white;
+            border: 1px solid #e6eaf4;
+            border-radius: 18px;
+            padding: clamp(22px, 4vw, 45px);
+            box-shadow: 0 18px 55px rgba(56, 78, 130, 0.07);
+        }
 
-    .diary-content p,
-    .diary-content li {
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
+        .diary-content {
+            color: #35415a;
+            font-size: 14px;
+            line-height: 1.85;
+            overflow-wrap: anywhere;
+        }
 
-    .diary-content ul,
-    .diary-content ol {
-      padding-left: 25px;
-    }
+        .diary-content h1,
+        .diary-content h2,
+        .diary-content h3,
+        .diary-content h4 {
+            color: #18233b;
+            font-family: "Space Grotesk", sans-serif;
+            line-height: 1.35;
+            margin: 30px 0 12px;
+        }
 
-    .diary-content strong {
-      color: var(--text);
-    }
+        .diary-content h1 {
+            font-size: 30px;
+            margin-top: 0;
+        }
 
-    .diary-content blockquote {
-      border-left: 4px solid var(--accent);
-      padding: 12px 18px;
-      background: var(--panel-light);
-      margin: 20px 0;
-    }
+        .diary-content h2 {
+            font-size: 23px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #e9edf7;
+        }
 
-    .diary-content code {
-      background: #09101d;
-      color: var(--accent);
-      padding: 3px 6px;
-      border-radius: 4px;
-    }
+        .diary-content h3 {
+            font-size: 18px;
+        }
 
-    .diary-content table {
-      display: block;
-      overflow-x: auto;
-      border-collapse: collapse;
-      width: 100%;
-      margin: 20px 0;
-    }
+        .diary-content p {
+            margin: 12px 0;
+        }
 
-    .diary-content th,
-    .diary-content td {
-      border: 1px solid var(--border);
-      padding: 11px;
-      text-align: left;
-    }
+        .diary-content ul,
+        .diary-content ol {
+            padding-left: 24px;
+            margin: 12px 0;
+        }
 
-    .diary-content th {
-      background: var(--panel-light);
-      color: var(--accent);
-    }
+        .diary-content li {
+            margin: 6px 0;
+            padding-left: 4px;
+        }
 
-    .diary-content hr {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 25px 0;
-    }
+        .diary-content a {
+            color: #5277ee;
+            text-decoration: underline;
+        }
 
-    .loading {
-      text-align: center;
-      color: var(--accent);
-      padding: 50px 10px;
-    }
+        .diary-content blockquote {
+            margin: 18px 0;
+            padding: 14px 18px;
+            background: #f2f5ff;
+            border-left: 3px solid #7188ed;
+            border-radius: 0 10px 10px 0;
+            color: #586681;
+        }
 
-    .error {
-      color: #ff9d9d;
-      text-align: center;
-      padding: 30px;
-    }
+        .diary-content code {
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: #f0f3fa;
+            color: #5267b8;
+            font-size: 0.9em;
+        }
 
-    .back-button {
-      display: inline-block;
-      margin-top: 20px;
-      color: var(--accent);
-    }
-  </style>
+        .diary-content pre {
+            overflow-x: auto;
+            padding: 17px;
+            margin: 16px 0;
+            border-radius: 11px;
+            background: #f1f4fa;
+        }
+
+        .diary-content pre code {
+            padding: 0;
+            background: transparent;
+            color: #35415a;
+        }
+
+        .diary-content table {
+            width: 100%;
+            border-collapse: collapse;
+            display: block;
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .diary-content th,
+        .diary-content td {
+            padding: 10px 12px;
+            border: 1px solid #e6eaf4;
+            text-align: left;
+        }
+
+        .diary-content th {
+            background: #f3f5fc;
+            color: #18233b;
+        }
+
+        .diary-content hr {
+            border: 0;
+            border-top: 1px solid #e6eaf4;
+            margin: 25px 0;
+        }
+
+        .diary-sidebar {
+            position: sticky;
+            top: 20px;
+            padding: 20px;
+            background: white;
+            border: 1px solid #e6eaf4;
+            border-radius: 15px;
+        }
+
+        .diary-sidebar h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .diary-sidebar a {
+            display: block;
+            padding: 9px 0;
+            color: #68758d;
+            font-size: 12px;
+            border-bottom: 1px solid #f0f2f8;
+        }
+
+        .diary-sidebar a:hover {
+            color: #5277ee;
+        }
+
+        .diary-message {
+            color: #68758d;
+            font-size: 14px;
+            padding: 20px 0;
+        }
+
+        .diary-error {
+            color: #a34444;
+            background: #fff1f1;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 800px) {
+            .diary-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .diary-sidebar {
+                position: static;
+                grid-row: 1;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <header class="diary-header">
-    <div class="container">
-      <span class="tag">📘 INDUSTRIAL TRAINING</span>
+    <header class="navbar">
+        <a href="../" class="brand">
+            <span class="brand-icon">GK</span>
+            <span>Gursharan<span class="brand-dot">.</span></span>
+        </a>
 
-      <h1>My Daily Training Diary</h1>
+        <a href="../" class="nav-button">← Back to Portfolio</a>
+    </header>
 
-      <p>
-        Gursharan Kaur | Cloud Computing & DevOps
-      </p>
+    <main>
+        <section class="section-container diary-header">
+            <span class="section-kicker">INTERNSHIP DOCUMENTATION / 2026</span>
+            <h1>My Daily <span>Learning Diary</span></h1>
+            <p>
+                A day-by-day record of my Cloud Computing and DevOps
+                industrial training, including concepts, practical work,
+                and learning outcomes.
+            </p>
 
-      <p>
-        30 June 2026 – 25 July 2026
-      </p>
+            <div class="diary-meta">
+                <span>☁ Cloud Computing & DevOps</span>
+                <span>📅 30 June – 25 July 2026</span>
+                <span>🎓 GNDEC Ludhiana</span>
+            </div>
+        </section>
 
-      <a href="../index.html" class="back-button">
-        ← Back to Portfolio
-      </a>
-    </div>
-  </header>
+        <section class="section-container diary-layout">
+            <article class="diary-document">
+                <div id="diaryContent" class="diary-content">
+                    <p class="diary-message">Loading your internship diary...</p>
+                </div>
+            </article>
 
-  <main class="diary-container">
-    <article class="diary-content" id="diaryContent">
-      <div class="loading">
-        Loading your daily training diary...
-      </div>
-    </article>
-  </main>
+            <aside class="diary-sidebar">
+                <h3>Quick Navigation</h3>
+                <a href="../">← Portfolio Home</a>
+                <a href="../#training">Training Modules</a>
+                <a href="../#project">Main Project</a>
+                <a href="../project-report/CampusConnect_Final.pdf" target="_blank" rel="noopener">CampusConnect Report ↗</a>
+                <a href="https://github.com/sohalkaurgursharan-oss/cloud-devops-internship" target="_blank" rel="noopener">GitHub Repository ↗</a>
+            </aside>
+        </section>
+    </main>
 
-  <footer>
-    <div class="container">
-      <h3>Gursharan Kaur</h3>
-      <p>Cloud Computing & DevOps Internship</p>
-      <p>GNDEC Ludhiana | 2026</p>
-    </div>
-  </footer>
+    <footer class="footer">
+        <a href="../" class="brand footer-brand">
+            <span class="brand-icon">GK</span>
+            <span>Gursharan<span class="brand-dot">.</span></span>
+        </a>
+        <p>Cloud Computing & DevOps Internship Diary</p>
+        <span class="copyright">© <span id="currentYear"></span> Gursharan Kaur</span>
+    </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
-  <script>
-    const diaryContent = document.getElementById("diaryContent");
+    <script>
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
 
-    async function loadDiary() {
-      try {
-        const response = await fetch("./DAILY_DIARY.md");
+        async function loadDiary() {
+            const container = document.getElementById("diaryContent");
 
-        if (!response.ok) {
-          throw new Error("Diary file could not be found.");
+            try {
+                const response = await fetch("./DAILY_DIARY.md");
+
+                if (!response.ok) {
+                    throw new Error("Diary file could not be found.");
+                }
+
+                const markdown = await response.text();
+                const html = marked.parse(markdown);
+                container.innerHTML = DOMPurify.sanitize(html);
+
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="diary-error">
+                        <strong>Unable to load the diary.</strong>
+                        <p>Please check that DAILY_DIARY.md is inside the daily-diary folder.</p>
+                    </div>
+                `;
+                console.error(error);
+            }
         }
 
-        const markdown = await response.text();
-
-        marked.setOptions({
-          gfm: true,
-          breaks: true
-        });
-
-        const html = marked.parse(markdown);
-
-        diaryContent.innerHTML = DOMPurify.sanitize(html);
-
-      } catch (error) {
-        diaryContent.innerHTML = `
-          <div class="error">
-            <h2>Unable to load the diary</h2>
-            <p>Please check whether DAILY_DIARY.md exists
-            inside the daily-diary folder.</p>
-            <a href="./DAILY_DIARY.md" class="btn primary">
-              Open Original Diary
-            </a>
-          </div>
-        `;
-      }
-    }
-
-    loadDiary();
-  </script>
+        loadDiary();
+    </script>
 
 </body>
 </html>
