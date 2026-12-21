@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gursharan Kaur | Cloud & DevOps Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #17243b;
+    line-height: 1.7;
+}
+
+header {
+    background: #101d36;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h2 {
+    color: #7dd3fc;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #101d36, #174c78);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero .tag {
+    color: #7dd3fc;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 6vw, 58px);
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #dceafa;
+    max-width: 650px;
+    margin: 10px auto;
+}
+
+.button {
+    display: inline-block;
+    background: #38bdf8;
+    color: #10223b;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    margin: 12px 5px;
+    font-weight: bold;
+}
+
+.button.secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+section {
+    padding: 65px 9%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #173d65;
+}
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20, 40, 70, .07);
+    border: 1px solid #e5eaf2;
+}
+
+.card h3 {
+    color: #17629a;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #53647a;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.skill {
+    background: #dceefa;
+    color: #174c78;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.project {
+    background: #e6f2fc;
+    border-radius: 16px;
+    padding: 35px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.project h3 {
+    color: #174c78;
+    font-size: 24px;
+}
+
+.project a {
+    color: #075b99;
+    font-weight: bold;
+}
+
+footer {
+    background: #101d36;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer p {
+    color: #c5d5e8;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+
+    .hero {
+        padding: 75px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>GK | PORTFOLIO</h2>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#training">Training</a>
+        <a href="#skills">Skills</a>
+        <a href="#project">Project</a>
+    </nav>
+</header>
+
+<div class="hero">
+
+    <p class="tag">MY LEARNING JOURNEY • 2026</p>
+
+    <h1>GURSHARAN KAUR</h1>
+
+    <h2>Cloud Computing & DevOps</h2>
+
+    <p>
+        Industrial Training Portfolio
+        <br>
+        Guru Nanak Dev Engineering College, Ludhiana
+    </p>
+
+    <p>30 June 2026 – 25 July 2026</p>
+
+    <a class="button"
+       href="daily-diary/DAILY_DIARY.md">
+       Explore Daily Diary
+    </a>
+
+    <a class="button secondary"
+       href="#project">
+       View My Project
+    </a>
+
+</div>
+
+<section id="about">
+
+    <h2 class="section-title">About My Training</h2>
+
+    <div class="about">
+        <p>
+            Welcome to my internship portfolio!
+            This website documents my learning journey
+            in Cloud Computing and DevOps.
+        </p>
+
+        <p>
+            During this training, I explored Linux,
+            Networking, AWS, Git, GitHub, Jenkins,
+            CI/CD, Docker, Container Orchestration,
+            Infrastructure Automation, Monitoring
+            and DevSecOps.
+        </p>
+
+        <p>
+            This portfolio also showcases my daily
+            learning activities, practical work
+            and CampusConnect project.
+        </p>
+    </div>
+
+</section>
+
+<section id="training">
+
+    <h2 class="section-title">Training Journey</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>01. Linux & Networking</h3>
+            <p>Days 1–4</p>
+            <p>Linux commands, Ubuntu, permissions,
+            shell scripting and networking basics.</p>
+        </div>
+
+        <div class="card">
+            <h3>02. AWS Cloud</h3>
+            <p>Days 5–8</p>
+            <p>EC2, S3, IAM, cloud architecture
+            and AWS fundamentals.</p>
+        </div>
+
+        <div class="card">
+            <h3>03. Git & CI/CD</h3>
+            <p>Days 9–12</p>
+            <p>Git, GitHub, Jenkins and
+            automation concepts.</p>
+        </div>
+
+        <div class="card">
+            <h3>04. Docker</h3>
+            <p>Days 13–16</p>
+            <p>Images, containers, Dockerfiles
+            and application deployment.</p>
+        </div>
+
+        <div class="card">
+            <h3>05. Automation</h3>
+            <p>Days 17–21</p>
+            <p>Container orchestration and
+            infrastructure automation.</p>
+        </div>
+
+        <div class="card">
+            <h3>06. DevSecOps & Project</h3>
+            <p>Days 22–26</p>
+            <p>Monitoring, security fundamentals
+            and CampusConnect project work.</p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:30px;">
+        <a class="button"
+           href="daily-diary/DAILY_DIARY.md">
+           Read All 26 Days →
+        </a>
+    </div>
+
+</section>
+
+<section id="skills">
+
+    <h2 class="section-title">Technologies & Skills</h2>
+
+    <div class="skills">
+        <span class="skill">Linux</span>
+        <span class="skill">Ubuntu</span>
+        <span class="skill">AWS</span>
+        <span class="skill">EC2</span>
+        <span class="skill">S3</span>
+        <span class="skill">IAM</span>
+        <span class="skill">Git</span>
+        <span class="skill">GitHub</span>
+        <span class="skill">Jenkins</span>
+        <span class="skill">CI/CD</span>
+        <span class="skill">Docker</span>
+        <span class="skill">DevOps</span>
+        <span class="skill">Monitoring</span>
+        <span class="skill">DevSecOps</span>
+    </div>
+
+</section>
+
+<section id="project">
+
+    <h2 class="section-title">Major Project</h2>
+
+    <div class="project">
+
+        <h3>CampusConnect</h3>
+
+        <h4>
+            A Centralized Campus Communication
+            and Student Management System
+        </h4>
+
+        <br>
+
+        <p>
+            CampusConnect is a digital platform
+            designed to improve communication
+            between students, faculty members
+            and college administration.
+        </p>
+
+        <br>
+
+        <p><b>Technologies Used:</b></p>
+
+        <p>
+            React Native | Node.js | Express.js |
+            Supabase PostgreSQL | Firebase Cloud Messaging
+        </p>
+
+        <br>
+
+        <p><b>Main Functionalities:</b></p>
+
+        <ul style="padding-left:22px;">
+            <li>User authentication</li>
+            <li>Student information management</li>
+            <li>Campus announcements</li>
+            <li>Event management</li>
+            <li>Notifications</li>
+            <li>Feedback management</li>
+        </ul>
+
+        <br>
+
+        <a href="project-report/CampusConnect_Final.pdf">
+            View Complete Project Report →
+        </a>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">My Documentation</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>📘 Daily Diary</h3>
+            <p>My 26-day training activities
+            and learning outcomes.</p>
+            <a href="daily-diary/DAILY_DIARY.md">
+                Read Diary →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>📄 Project Report</h3>
+            <p>Complete CampusConnect
+            project documentation.</p>
+            <a href="project-report/CampusConnect_Final.pdf">
+                Open Report →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>💻 GitHub Repository</h3>
+            <p>Explore my source files
+            and practical documentation.</p>
+            <a href="https://github.com/sohalkaurgursharan-oss/cloud-devops-internship">
+                Visit Repository →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h2>Thank You for Visiting!</h2>
+
+    <p>Gursharan Kaur</p>
+
+    <p>Computer Science & Engineering</p>
+
+    <p>Guru Nanak Dev Engineering College, Ludhiana</p>
+
+    <br>
+
+    <p>© 2026 | Cloud Computing & DevOps Internship Portfolio</p>
+
+</footer>
+
+</body>
+</html>
