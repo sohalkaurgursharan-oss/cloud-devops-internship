@@ -1,671 +1,477 @@
 
-<div align="center">
+# Cloud Computing & DevOps
+## Daily Internship Diary
 
-# ☁️ CLOUD COMPUTING & DEVOPS
-## INDUSTRIAL TRAINING PORTFOLIO
-
-### GURSHARAN KAUR
-
-**Computer Science & Engineering | GNDEC Ludhiana**
-
-📅 30 June 2026 – 25 July 2026
+**Student:** Gursharan Kaur  
+**Department:** Computer Science & Engineering  
+**Institution:** Guru Nanak Dev Engineering College, Ludhiana  
+**Training Period:** 30 June 2026 – 25 July 2026  
+**Training Domain:** Cloud Computing and DevOps
 
 ---
 
-![Cloud](https://img.shields.io/badge/Cloud_Computing-AWS-orange?style=for-the-badge)
-![DevOps](https://img.shields.io/badge/DevOps-Practical_Training-blue?style=for-the-badge)
-![Linux](https://img.shields.io/badge/Linux-Ubuntu-yellow?style=for-the-badge)
-![GitHub](https://img.shields.io/badge/Version_Control-GitHub-black?style=for-the-badge)
+## 1. Introduction
 
-**Learning | Practicing | Building | Deploying**
+This diary is intended to document my industrial training in Cloud Computing and DevOps. It provides a structured record of the concepts studied, practical exercises, tools explored, and learning outcomes during the training period.
 
-</div>
+The diary should be updated with the actual work performed on each day, along with relevant screenshots, commands, and observations wherever available.
 
----
+## 2. Training Objectives
 
-# 👩‍💻 About Me
+The main objectives of the training are:
 
-Hello! I am **Gursharan Kaur**, a Computer Science and Engineering student at Guru Nanak Dev Engineering College, Ludhiana.
+- Understand the fundamentals of cloud computing.
+- Learn basic Linux commands and operating-system concepts.
+- Understand networking fundamentals.
+- Explore cloud services and AWS fundamentals.
+- Learn version control using Git and GitHub.
+- Understand containerization using Docker.
+- Study CI/CD and automation concepts.
+- Understand common DevOps practices and deployment workflows.
+- Improve practical problem-solving and documentation skills.
 
-This repository documents my four-week training in **Cloud Computing and DevOps**, conducted from 30 June 2026 to 25 July 2026.
+## 3. Tools and Technologies
 
-During this training, I explored Linux, networking, AWS cloud services, Git, GitHub, Jenkins, CI/CD, Docker, container orchestration, infrastructure automation, monitoring and DevSecOps.
+The training curriculum includes the following tools and technologies:
 
-This repository serves as my technical learning journal and internship portfolio.
-
-## 🎯 Internship Information
-
-| Detail | Information |
+| Area | Tools / Technologies |
 |---|---|
-| Student Name | Gursharan Kaur |
-| University Roll Number | 2434990 |
-| College Roll Number | 2415090 |
-| Department | Computer Science & Engineering |
-| Institution | GNDEC, Ludhiana |
-| Training Domain | Cloud Computing and DevOps |
-| Training Duration | 4 Weeks |
-| Starting Date | 30 June 2026 |
-| Ending Date | 25 July 2026 |
-| Main Project | CampusConnect |
+| Operating System | Linux |
+| Cloud Platform | Amazon Web Services (AWS) |
+| Version Control | Git, GitHub |
+| Containerization | Docker |
+| Automation | Jenkins |
+| Scripting | Shell Scripting |
+| Concepts | Networking, CI/CD, DevOps |
 
 ---
 
-# 📚 Training Curriculum
+# 4. Daily Training Record
 
-### Phase 1 — Linux and Networking Basics
-- Introduction to Cloud Computing and DevOps
-- Linux commands and file management
-- Users and file permissions
-- Shell scripting
-- IP, DNS, ports and HTTP/HTTPS
-- Ubuntu Virtual Machine
-- Networking commands
+> **Documentation note:** The topics below are a training outline. Update each day's practical-work and learning-outcome sections according to what you actually completed.
 
-### Phase 2 — AWS Cloud Platform
-- Introduction to AWS, Azure and GCP
-- Amazon EC2
-- Amazon S3
-- AWS IAM
-- Key pairs and security groups
-- Cloud architecture
-- Hosting a sample website
+## Week 1 — Foundations
 
-### Phase 3 — Git and CI/CD
-- Git fundamentals
-- GitHub repository creation
-- Clone, commit, push and pull
-- Version control
-- Jenkins introduction
-- CI/CD pipeline
-- Build automation
+### Day 1 — 30 June 2026
+**Topic:** Introduction to Industrial Training
 
-### Phase 4 — Docker and Containerization
-- Introduction to Docker
-- Docker images and containers
-- Dockerfile
-- Container deployment
-- DevOps lifecycle
-- Application deployment using GitHub, Docker and AWS
+**Learning focus:**
+- Introduction to the training domain.
+- Overview of cloud computing and DevOps.
+- Understanding the training objectives and schedule.
 
-### Phase 5 — Container Orchestration and Infrastructure Automation
-- Container orchestration concepts
-- Container management
-- Infrastructure automation
-- Cloud infrastructure management
-- Automation in DevOps
+**Practical work performed:**  
+[Add the actual orientation activities or exercises completed.]
 
-### Phase 6 — Monitoring, DevSecOps and Capstone
-- Application monitoring
-- Cloud performance monitoring
-- DevSecOps fundamentals
-- Security in the DevOps lifecycle
-- Capstone project
-- Final project documentation
+**Learning outcome:**  
+[Write what you understood or learned.]
+
+### Day 2 — 1 July 2026
+**Topic:** Introduction to Cloud Computing
+
+**Learning focus:**
+- Meaning and purpose of cloud computing.
+- Benefits of cloud-based services.
+- Basic examples of cloud usage.
+
+**Practical work performed:**  
+[Add the actual activity completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 3 — 2 July 2026
+**Topic:** Cloud Service and Deployment Models
+
+**Learning focus:**
+- Infrastructure as a Service (IaaS).
+- Platform as a Service (PaaS).
+- Software as a Service (SaaS).
+- Public, private and hybrid cloud concepts.
+
+**Practical work performed:**  
+[Add the actual activity completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 4 — 3 July 2026
+**Topic:** Virtualization Fundamentals
+
+**Learning focus:**
+- Meaning of virtualization.
+- Virtual machines and hypervisors.
+- Difference between physical and virtual resources.
+
+**Practical work performed:**  
+[Add the actual activity completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 5 — 4 July 2026
+**Topic:** Introduction to Linux
+
+**Learning focus:**
+- Linux operating-system basics.
+- Linux distributions.
+- Terminal and shell introduction.
+- Basic file and directory concepts.
+
+**Practical work performed:**  
+[Add the actual Linux exercises and commands used.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 6 — 5 July 2026
+**Topic:** Linux File and Directory Commands
+
+**Learning focus:**
+- Navigating directories.
+- Listing files and folders.
+- Creating, copying and moving files.
+- Understanding directory paths.
+
+**Practical work performed:**  
+[Add the actual commands and exercises completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
 
 ---
 
-# 📅 DAILY TRAINING DIARY
+## Week 2 — Linux, Networking and AWS
 
-> Note: The entries below are planned daily learning activities based on the training syllabus. Update each entry with the actual work completed, commands used and screenshots before presenting it as a completed training record.
+### Day 7 — 6 July 2026
+**Topic:** Linux File Permissions
 
-## WEEK 1 — Linux, Networking and Cloud Fundamentals
+**Learning focus:**
+- File ownership.
+- Read, write and execute permissions.
+- Understanding permission concepts.
 
-### DAY 01 — 30 June 2026
-**Topic: Introduction to Cloud Computing and DevOps**
+**Practical work performed:**  
+[Add the actual commands and exercises completed.]
 
-**Objectives:**
-- Understand the meaning of Cloud Computing.
-- Learn the importance of DevOps.
-- Understand traditional computing vs cloud computing.
+**Learning outcome:**  
+[Write your learning outcome.]
 
-**Work to be done:**
-- Study cloud computing fundamentals.
-- Understand IaaS, PaaS and SaaS.
-- Learn the DevOps lifecycle.
-- Explore the applications of cloud technology.
+### Day 8 — 7 July 2026
+**Topic:** Linux Process Management
 
-**Expected Learning:** Basic understanding of Cloud Computing and DevOps.
+**Learning focus:**
+- Understanding processes.
+- Process monitoring concepts.
+- System resource information.
 
-**Status:** [ ] To update
+**Practical work performed:**  
+[Add the actual commands and exercises completed.]
 
-### DAY 02 — 01 July 2026
-**Topic: Introduction to Linux**
+**Learning outcome:**  
+[Write your learning outcome.]
 
-**Objectives:**
-- Understand Linux operating system.
-- Learn basic Linux terminal commands.
+### Day 9 — 8 July 2026
+**Topic:** Shell Scripting Fundamentals
 
-**Work to be done:**
-- Explore the Linux terminal.
-- Practice `pwd`, `ls`, `cd`, `mkdir` and `touch`.
-- Learn file and directory management.
-- Understand the Linux file system.
+**Learning focus:**
+- Introduction to shell scripts.
+- Variables and basic commands.
+- Understanding script execution.
 
-**Expected Learning:** Basic Linux command-line operations.
+**Practical work performed:**  
+[Add the actual script or exercise completed.]
 
-**Status:** [ ] To update
+**Learning outcome:**  
+[Write your learning outcome.]
 
-### DAY 03 — 02 July 2026
-**Topic: Linux Users and File Permissions**
+### Day 10 — 9 July 2026
+**Topic:** Networking Fundamentals
 
-**Work to be done:**
-- Understand Linux users and groups.
-- Learn file permissions.
-- Practice `chmod`, `chown` and `whoami`.
-- Explore file ownership.
-- Understand read, write and execute permissions.
+**Learning focus:**
+- Introduction to computer networks.
+- IP addresses and DNS.
+- Basic networking terminology.
+- Client-server communication.
 
-**Expected Learning:** Ability to manage files and permissions in Linux.
+**Practical work performed:**  
+[Add the actual networking exercises completed.]
 
-**Status:** [ ] To update
+**Learning outcome:**  
+[Write your learning outcome.]
 
-### DAY 04 — 03 July 2026
-**Topic: Shell Scripting and Networking**
+### Day 11 — 10 July 2026
+**Topic:** Introduction to AWS
 
-**Work to be done:**
-- Understand basic shell scripting.
-- Create a simple shell script.
-- Learn IP addresses and DNS.
-- Understand ports and HTTP/HTTPS.
-- Practice `ping`, `netstat` and `curl`.
+**Learning focus:**
+- Overview of Amazon Web Services.
+- AWS Management Console.
+- Regions and Availability Zones.
+- Introduction to cloud infrastructure.
 
-**Expected Learning:** Basic automation and networking knowledge.
+**Practical work performed:**  
+[Add the actual AWS activities completed.]
 
-**Status:** [ ] To update
+**Learning outcome:**  
+[Write your learning outcome.]
 
-## WEEK 2 — AWS CLOUD PLATFORM
+### Day 12 — 11 July 2026
+**Topic:** AWS Compute Services
 
-### DAY 05 — 04 July 2026
-**Topic: Introduction to AWS**
+**Learning focus:**
+- Introduction to Amazon EC2.
+- Basic virtual-server concepts.
+- Understanding compute resources.
 
-**Work to be done:**
-- Understand cloud service providers.
-- Explore AWS, Azure and Google Cloud.
-- Learn the AWS Management Console.
-- Understand cloud service models.
+**Practical work performed:**  
+[Add the actual EC2 exercise completed, if any.]
 
-**Expected Learning:** Knowledge of cloud platforms.
-
-**Status:** [ ] To update
-
-### DAY 06 — 05 July 2026
-**Topic: Amazon EC2**
-
-**Work to be done:**
-- Understand Amazon EC2.
-- Learn the concept of virtual servers.
-- Study EC2 instance types.
-- Understand key pairs and security groups.
-
-**Expected Learning:** Understanding of cloud-based virtual machines.
-
-**Status:** [ ] To update
-
-### DAY 07 — 06 July 2026
-**Topic: Amazon S3 and IAM**
-
-**Work to be done:**
-- Understand Amazon S3 storage.
-- Learn buckets and objects.
-- Study AWS IAM users and roles.
-- Understand access permissions.
-- Explore cloud security fundamentals.
-
-**Expected Learning:** Understanding of cloud storage and access management.
-
-**Status:** [ ] To update
-
-### DAY 08 — 07 July 2026
-**Topic: AWS Practical Implementation**
-
-**Work to be done:**
-- Explore EC2 instance management.
-- Study security group configuration.
-- Understand basic cloud architecture.
-- Practice uploading files to S3.
-- Explore the process of hosting a sample website.
-
-**Expected Learning:** Basic AWS resource management.
-
-**Status:** [ ] To update
-
-## WEEK 3 — GIT, GITHUB AND CI/CD
-
-### DAY 09 — 08 July 2026
-**Topic: Introduction to Git**
-
-**Work to be done:**
-- Understand version control.
-- Learn Git installation and configuration.
-- Practice `git init`.
-- Understand `git status`.
-- Learn the purpose of commits.
-
-**Expected Learning:** Basic Git operations.
-
-**Status:** [ ] To update
-
-### DAY 10 — 09 July 2026
-**Topic: GitHub Repository Management**
-
-**Work to be done:**
-- Understand GitHub.
-- Create a new repository.
-- Learn repository structure.
-- Practice cloning a repository.
-- Understand README.md files.
-
-**Expected Learning:** Managing source code using GitHub.
-
-**Status:** [ ] To update
-
-### DAY 11 — 10 July 2026
-**Topic: Git Commands and Collaboration**
-
-**Work to be done:**
-- Practice `git add`.
-- Practice `git commit`.
-- Practice `git push`.
-- Practice `git pull`.
-- Understand branches and pull requests.
-
-**Expected Learning:** Version control and collaboration.
-
-**Status:** [ ] To update
-
-### DAY 12 — 11 July 2026
-**Topic: Jenkins and CI/CD Pipeline**
-
-**Work to be done:**
-- Understand Continuous Integration.
-- Understand Continuous Deployment.
-- Explore Jenkins.
-- Learn the concept of Jenkins pipelines.
-- Study automated build processes.
-
-**Expected Learning:** Understanding of CI/CD and build automation.
-
-**Status:** [ ] To update
-
-## WEEK 4 — DOCKER AND APPLICATION DEPLOYMENT
-
-### DAY 13 — 12 July 2026
-**Topic: Introduction to Docker**
-
-**Work to be done:**
-- Understand containerization.
-- Learn the purpose of Docker.
-- Understand images and containers.
-- Explore Docker architecture.
-
-**Expected Learning:** Basic knowledge of Docker.
-
-**Status:** [ ] To update
-
-### DAY 14 — 13 July 2026
-**Topic: Docker Images and Containers**
-
-**Work to be done:**
-- Understand Docker images.
-- Learn how containers work.
-- Explore image and container management.
-- Study the difference between virtual machines and containers.
-
-**Expected Learning:** Understanding container management.
-
-**Status:** [ ] To update
-
-### DAY 15 — 14 July 2026
-**Topic: Dockerfile and Container Deployment**
-
-**Work to be done:**
-- Understand Dockerfile.
-- Study basic Dockerfile instructions.
-- Explore the container build process.
-- Understand application packaging.
-- Study container deployment.
-
-**Expected Learning:** Basic Dockerfile and deployment knowledge.
-
-**Status:** [ ] To update
-
-### DAY 16 — 15 July 2026
-**Topic: DevOps Lifecycle and Deployment**
-
-**Work to be done:**
-- Understand the DevOps lifecycle.
-- Study application deployment.
-- Explore GitHub and Docker integration.
-- Understand AWS deployment concepts.
-- Study basic CI/CD workflow.
-
-**Expected Learning:** Understanding the application deployment process.
-
-**Status:** [ ] To update
-
-## WEEK 5 — CONTAINER ORCHESTRATION AND AUTOMATION
-
-### DAY 17 — 16 July 2026
-**Topic: Introduction to Container Orchestration**
-
-**Work to be done:**
-- Understand container orchestration.
-- Learn why orchestration is required.
-- Study container management concepts.
-- Explore the role of orchestration in DevOps.
-
-**Expected Learning:** Basic understanding of container orchestration.
-
-**Status:** [ ] To update
-
-### DAY 18 — 17 July 2026
-**Topic: Container Management**
-
-**Work to be done:**
-- Study multiple-container management.
-- Understand container coordination.
-- Explore container lifecycle management.
-- Understand the relationship between containers and cloud services.
-
-**Expected Learning:** Knowledge of container management.
-
-**Status:** [ ] To update
-
-### DAY 19 — 18 July 2026
-**Topic: Infrastructure Automation**
-
-**Work to be done:**
-- Understand infrastructure automation.
-- Study automated infrastructure management.
-- Learn the benefits of automation.
-- Explore repeatable infrastructure operations.
-
-**Expected Learning:** Understanding of infrastructure automation.
-
-**Status:** [ ] To update
-
-### DAY 20 — 19 July 2026
-**Topic: Cloud Infrastructure and DevOps Integration**
-
-**Work to be done:**
-- Understand the relationship between cloud and containers.
-- Study infrastructure management.
-- Explore automation in cloud environments.
-- Revise Docker and AWS concepts.
-
-**Expected Learning:** Understanding of cloud infrastructure and DevOps integration.
-
-**Status:** [ ] To update
-
-### DAY 21 — 20 July 2026
-**Topic: Practical Revision of Orchestration and Automation**
-
-**Work to be done:**
-- Revise container orchestration concepts.
-- Review infrastructure automation.
-- Study container deployment workflows.
-- Complete practical revision and weekly assignment.
-
-**Expected Learning:** Better understanding of container and infrastructure automation.
-
-**Status:** [ ] To update
-
-## WEEK 6 — MONITORING, DEVSECOPS AND CAPSTONE PROJECT
-
-### DAY 22 — 21 July 2026
-**Topic: Introduction to Monitoring**
-
-**Work to be done:**
-- Understand monitoring in DevOps.
-- Study application performance monitoring.
-- Understand cloud resource monitoring.
-- Learn the importance of logs and performance metrics.
-
-**Expected Learning:** Understanding of application and infrastructure monitoring.
-
-**Status:** [ ] To update
-
-### DAY 23 — 22 July 2026
-**Topic: Introduction to DevSecOps**
-
-**Work to be done:**
-- Understand DevSecOps.
-- Study the importance of security in software development.
-- Learn basic security practices.
-- Understand secure development workflows.
-
-**Expected Learning:** Awareness of security in the DevOps lifecycle.
-
-**Status:** [ ] To update
-
-### DAY 24 — 23 July 2026
-**Topic: CampusConnect Project Study**
-
-**Work to be done:**
-- Review the CampusConnect project.
-- Understand its architecture.
-- Study frontend, backend and database components.
-- Understand API communication.
-- Review user and student management modules.
-
-**Expected Learning:** Understanding of project architecture and application integration.
-
-**Status:** [ ] To update
-
-### DAY 25 — 24 July 2026
-**Topic: Project Integration and Documentation**
-
-**Work to be done:**
-- Review CampusConnect functionalities.
-- Study database integration.
-- Understand application communication and notifications.
-- Review deployment and maintenance concepts.
-- Prepare project documentation.
-
-**Expected Learning:** Understanding of project integration and documentation.
-
-**Status:** [ ] To update
-
-### DAY 26 — 25 July 2026
-**Topic: Final Review and Capstone Submission**
-
-**Work to be done:**
-- Revise all training topics.
-- Review Linux, AWS, Git and Docker.
-- Summarize CI/CD and DevSecOps concepts.
-- Review the CampusConnect project.
-- Organize practical work and screenshots.
-- Prepare the final internship report.
-
-**Expected Learning:** Consolidated understanding of Cloud Computing and DevOps.
-
-**Status:** [ ] To update
+**Learning outcome:**  
+[Write your learning outcome.]
 
 ---
 
-# 🚀 MAJOR PROJECT — CAMPUSCONNECT
+## Week 3 — AWS, Git and Containers
 
-## CampusConnect – A Centralized Campus Communication and Student Management System
+### Day 13 — 12 July 2026
+**Topic:** AWS Storage Services
 
-CampusConnect is a centralized digital platform designed to improve communication between students, faculty members and college administration.
+**Learning focus:**
+- Introduction to Amazon S3.
+- Buckets and objects.
+- Cloud storage concepts.
 
-The system provides a common platform for accessing important campus information, managing student-related information and sharing announcements and event updates.
+**Practical work performed:**  
+[Add the actual storage exercise completed, if any.]
 
-### Project Objectives
+**Learning outcome:**  
+[Write your learning outcome.]
 
-- Centralize college announcements and notices.
-- Organize student information.
-- Provide access to campus updates.
-- Manage event-related information.
-- Improve communication between students and administration.
-- Provide a user-friendly interface.
+### Day 14 — 13 July 2026
+**Topic:** AWS Identity and Access Management
 
-### Main Project Functionalities
+**Learning focus:**
+- Introduction to IAM.
+- Users, groups and roles.
+- Permissions and access-control concepts.
 
-| Module | Functionality |
-|---|---|
-| User Management | Manage user accounts and profiles |
-| Authentication | User login and role-based access |
-| Student Management | Organize student information |
-| Announcements | Publish and view campus updates |
-| Event Management | Manage events and registrations |
-| Notifications | Deliver important updates |
-| Academic Information | Access relevant academic updates |
-| Feedback | Submit event-related feedback |
+**Practical work performed:**  
+[Add the actual IAM activity completed, if any.]
 
-### Technology Stack
+**Learning outcome:**  
+[Write your learning outcome.]
 
-**Frontend**
-- React Native
-- JavaScript / TypeScript
+### Day 15 — 14 July 2026
+**Topic:** Introduction to Git
 
-**Backend**
-- Node.js
-- Express.js
+**Learning focus:**
+- Purpose of version control.
+- Git repositories.
+- Tracking project changes.
+- Basic Git workflow.
 
-**Database**
-- Supabase
-- PostgreSQL
+**Practical work performed:**  
+[Add the actual Git commands used.]
 
-**Notifications**
-- Firebase Cloud Messaging (FCM)
+**Learning outcome:**  
+[Write your learning outcome.]
 
-**Development and Testing**
-- Visual Studio Code
-- Git and GitHub
-- Postman
-- Supabase Dashboard
+### Day 16 — 15 July 2026
+**Topic:** GitHub and Repository Management
 
-### Project Architecture
+**Learning focus:**
+- GitHub repositories.
+- Commits and branches.
+- Uploading and managing project files.
+- Collaboration concepts.
 
-```text
-           STUDENT / FACULTY / ADMIN
-                      |
-                      v
-              PRESENTATION TIER
-                React Native
-                      |
-                      v
-             APPLICATION TIER
-              Node.js / Express
-                      |
-             ------------------
-             |                |
-             v                v
-        SUPABASE DB        FIREBASE
-        PostgreSQL          FCM
-             |                |
-             v                v
-       Campus Data       Notifications
-```
+**Practical work performed:**  
+[Add the actual GitHub activities completed.]
 
-### Project Report
+**Learning outcome:**  
+[Write your learning outcome.]
 
-📄 **Complete CampusConnect Training and Project Report**
+### Day 17 — 16 July 2026
+**Topic:** Docker Fundamentals
 
-The full project report is available in:
+**Learning focus:**
+- Introduction to Docker.
+- Containers and images.
+- Difference between virtual machines and containers.
 
-`project-report/CampusConnect_Final.pdf`
+**Practical work performed:**  
+[Add the actual Docker exercises completed.]
 
-[Open CampusConnect Project Report](project-report/CampusConnect_Final.pdf)
+**Learning outcome:**  
+[Write your learning outcome.]
 
-The report contains:
-- Introduction and project objectives
-- Requirement analysis
-- System architecture
-- UML and DFD diagrams
-- Database design
-- Project implementation
-- Testing and evaluation
-- Results and discussions
-- Conclusion and future scope
+### Day 18 — 17 July 2026
+**Topic:** Docker Images and Containers
+
+**Learning focus:**
+- Understanding Docker images.
+- Container lifecycle concepts.
+- Introduction to Dockerfiles.
+
+**Practical work performed:**  
+[Add the actual Docker commands and exercises completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
 
 ---
 
-# 🛠️ PRACTICAL WORK
+## Week 4 — CI/CD and DevOps Practices
 
-This section contains practical exercises and learning activities performed during the training.
+### Day 19 — 18 July 2026
+**Topic:** Docker Networking and Volumes
 
-| No. | Practical | Folder |
-|---|---|---|
-| 01 | Linux Commands | linux/ |
-| 02 | Shell Scripting | shell-scripting/ |
-| 03 | Networking Commands | networking/ |
-| 04 | AWS EC2 and S3 | aws/ |
-| 05 | Git and GitHub | git-github/ |
-| 06 | Jenkins and CI/CD | jenkins/ |
-| 07 | Docker and Containers | docker/ |
-| 08 | Monitoring and DevSecOps | monitoring-devsecops/ |
+**Learning focus:**
+- Container networking concepts.
+- Data persistence.
+- Introduction to Docker volumes.
+
+**Practical work performed:**  
+[Add the actual activities completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 20 — 19 July 2026
+**Topic:** Introduction to CI/CD
+
+**Learning focus:**
+- Meaning of Continuous Integration.
+- Meaning of Continuous Delivery and Deployment.
+- Benefits of automated software workflows.
+
+**Practical work performed:**  
+[Add the actual CI/CD exercise completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 21 — 20 July 2026
+**Topic:** Jenkins Fundamentals
+
+**Learning focus:**
+- Introduction to Jenkins.
+- Automation and build concepts.
+- Understanding Jenkins pipelines.
+
+**Practical work performed:**  
+[Add the actual Jenkins activity completed, if any.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 22 — 21 July 2026
+**Topic:** CI/CD Pipeline Concepts
+
+**Learning focus:**
+- Stages of a software pipeline.
+- Build and testing concepts.
+- Deployment workflow.
+
+**Practical work performed:**  
+[Add the actual pipeline exercise completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 23 — 22 July 2026
+**Topic:** DevOps Practices and Monitoring
+
+**Learning focus:**
+- Collaboration between development and operations.
+- Monitoring concepts.
+- Logs and system health.
+
+**Practical work performed:**  
+[Add the actual monitoring or DevOps activity completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 24 — 23 July 2026
+**Topic:** Deployment and Infrastructure Concepts
+
+**Learning focus:**
+- Introduction to deployment workflows.
+- Infrastructure automation concepts.
+- Configuration and environment management.
+
+**Practical work performed:**  
+[Add the actual deployment-related activity completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 25 — 24 July 2026
+**Topic:** Revision and Practical Review
+
+**Learning focus:**
+- Revision of the training topics.
+- Reviewing tools and technologies.
+- Understanding how the different DevOps stages connect.
+
+**Practical work performed:**  
+[Add the actual revision or practical review completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
+
+### Day 26 — 25 July 2026
+**Topic:** Training Conclusion and Final Review
+
+**Learning focus:**
+- Review of the training journey.
+- Summary of key concepts.
+- Documentation and final learning review.
+
+**Practical work performed:**  
+[Add the actual final-day activities completed.]
+
+**Learning outcome:**  
+[Write your learning outcome.]
 
 ---
 
-# 📈 SKILLS DEVELOPED
+# 5. Overall Learning Outcomes
 
-- Linux command-line operations
-- Networking fundamentals
-- Cloud computing concepts
-- AWS resource management
-- Git and GitHub version control
-- CI/CD pipeline concepts
-- Jenkins fundamentals
-- Docker containerization
-- Container orchestration concepts
-- Infrastructure automation
-- Monitoring fundamentals
-- DevSecOps awareness
-- Project documentation
+The training curriculum is intended to develop an understanding of:
 
----
+- Cloud computing fundamentals and service models.
+- Linux commands and operating-system basics.
+- Networking concepts.
+- AWS cloud services.
+- Version control using Git and GitHub.
+- Docker and containerization.
+- CI/CD workflows and Jenkins.
+- DevOps principles and deployment concepts.
 
-# 📂 REPOSITORY STRUCTURE
+Update this section to reflect the topics and practical work actually completed.
 
-```text
-cloud-devops-internship/
-│
-├── README.md
-│
-├── daily-diary/
-│   └── DAILY_DIARY.md
-│
-├── practical-work/
-│   ├── linux/
-│   ├── shell-scripting/
-│   ├── networking/
-│   ├── aws/
-│   ├── git-github/
-│   ├── jenkins/
-│   ├── docker/
-│   └── monitoring-devsecops/
-│
-├── project-report/
-│   └── CampusConnect_Final.pdf
-│
-├── screenshots/
-│
-└── LEARNINGS.md
-```
+# 6. Practical Work and Evidence
+
+Add evidence of completed activities in this section.
+
+Examples of evidence to include:
+- Screenshots of terminal exercises.
+- GitHub repository screenshots.
+- AWS console screenshots, if used.
+- Docker command outputs, if used.
+- Jenkins pipeline screenshots, if used.
+- Notes on errors encountered and how they were resolved.
+
+Only include screenshots and outputs from your own work. Do not include passwords, access keys, private tokens or other confidential information.
+
+# 7. Conclusion
+
+This diary provides a structured record of the Cloud Computing and DevOps industrial training period. It is intended to connect theoretical concepts with practical learning and document the tools, exercises and observations from the training.
+
+The final version should be reviewed and updated to accurately represent the work completed during the training.
 
 ---
 
-# 🎓 CONCLUSION
-
-The Cloud Computing and DevOps training provided an opportunity to understand modern cloud technologies, Linux systems, networking, version control, automation, containerization and application deployment.
-
-Working with the CampusConnect project helped connect software development concepts with backend services, databases and notification systems.
-
-This repository represents my training journey, practical learning, project documentation and technical development.
-
----
-
-<div align="center">
-
-### THANK YOU!
-
-**Gursharan Kaur**
-
-Computer Science and Engineering  
-Guru Nanak Dev Engineering College, Ludhiana
-
-*Learning Today. Building Tomorrow.*
-
-</div>
+*End of Daily Training Diary*
