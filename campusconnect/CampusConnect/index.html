@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusConnect - Smart Campus Management Portal">
+  <meta name="theme-color" content="#2563eb">
+  <title>CampusConnect | Smart Campus Management Portal</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/dashboard.css">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Login View -->
+    <section id="login-view" class="view">
+      <div class="login-wrapper">
+        <div class="login-hero">
+          <div class="hero-badge">Smart Campus Platform</div>
+          <h2>Manage academics, operations, and placements in one modern portal.</h2>
+          <p>Role-based access, real-time updates, secure documents, analytics, and streamlined workflows for Admin, Faculty, and Students.</p>
+          <div class="hero-highlights">
+            <div class="hero-highlight"><span>📊</span><div><strong>Live Dashboards</strong><small>KPIs, charts & alerts</small></div></div>
+            <div class="hero-highlight"><span>🔔</span><div><strong>Real-time Updates</strong><small>SSE notifications & status sync</small></div></div>
+            <div class="hero-highlight"><span>🔒</span><div><strong>Secure by Design</strong><small>RBAC, audit trail & protected files</small></div></div>
+          </div>
+        </div>
+        <div class="login-card">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">CC</div>
+            <div>
+              <h1>CampusConnect</h1>
+              <p>Smart Campus Management Portal</p>
+            </div>
+          </div>
+          <form id="login-form" class="form" novalidate>
+            <div class="form-group">
+              <label for="login-role">Role <span class="req">*</span></label>
+              <select id="login-role" required aria-required="true">
+                <option value="">Select role</option>
+                <option value="admin">Admin</option>
+                <option value="hod">HOD</option>
+                <option value="teacher">Teacher</option>
+                <option value="faculty">Faculty (Staff)</option>
+                <option value="student">Student</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="login-username">Username / ID <span class="req">*</span></label>
+              <input type="text" id="login-username" placeholder="e.g. admin or STU2024001" required aria-required="true" autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input type="password" id="login-password" placeholder="Enter password" required aria-required="true" autocomplete="current-password">
+                <button type="button" class="password-toggle" data-target="login-password" aria-label="Show password" title="Show password">👁</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
+            <p class="form-hint">Use demo credentials below for quick access. Theme preference and session are stored locally.</p>
+          </form>
+          <div class="demo-credentials" style="margin-bottom:10px">
+            <h4>College Applications & Forms</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+              <button type="button" class="btn btn-sm btn-outline" onclick="CCAdmissions && CCAdmissions.openPublicAdmissionForm()">Student Admission Form</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="CCAdmissions && CCAdmissions.openPublicRecruitmentForm()">Teacher Post Application</button>
+            </div>
+            <p class="muted" style="margin-top:6px;font-size:12px">Submit admission/recruitment applications and download generated ID cards. Joining letters and salary details are available in teacher/admin portals.</p>
+          </div>
+          <div class="demo-credentials">
+            <h4>Demo Credentials</h4>
+            <ul>
+              <li><strong>Admin:</strong> <code>admin</code> / <code>admin123</code></li>
+              <li><strong>HOD:</strong> <code>HOD001</code> / <code>hod123</code> (if provisioned)</li>
+              <li><strong>Teacher:</strong> <code>TCH001</code> / <code>teacher123</code> (if provisioned)</li>
+              <li><strong>Faculty:</strong> <code>FAC001</code> / <code>faculty123</code></li>
+              <li><strong>Student:</strong> <code>STU2024001</code> / <code>student123</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main App Shell -->
+    <section id="app-shell" class="view hidden">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-header">
+          <div class="brand-mark small">CC</div>
+          <div class="sidebar-brand-text">
+            <span class="app-name">CampusConnect</span>
+            <small class="app-tagline">Smart Campus Portal</small>
+          </div>
+        </div>
+        <nav class="sidebar-nav" id="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+          <button id="reset-data-btn" class="btn btn-light btn-sm btn-block" title="Reset demo data (admin only)">Reset Demo Data</button>
+        </div>
+      </aside>
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="menu-toggle" class="icon-btn" aria-label="Toggle menu" aria-expanded="true" title="Collapse sidebar">&#9776;</button>
+            <div class="topbar-titles">
+              <div class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></div>
+              <div class="topbar-title" id="page-title">Dashboard</div>
+            </div>
+          </div>
+          <div class="topbar-center">
+            <div class="global-search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="global-search" type="search" placeholder="Search students, faculty, books, applications..." aria-label="Global search">
+              <div id="global-search-results" class="search-results hidden" role="listbox"></div>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle dark/light mode">🌙</button>
+            <div class="notif-wrap">
+              <button id="notif-btn" class="icon-btn" aria-label="Notifications" title="Notifications">🔔<span id="notif-badge" class="notif-badge hidden">0</span></button>
+              <div id="notif-panel" class="notif-panel hidden" aria-label="Notifications panel">
+                <div class="notif-header"><strong>Notifications</strong><button id="notif-refresh" class="btn btn-sm btn-light">Refresh</button></div>
+                <div id="notif-list" class="notif-list"></div>
+              </div>
+            </div>
+            <span id="current-user-badge" class="user-badge"></span>
+            <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+          </div>
+        </header>
+        <main id="content" class="content"></main>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="modal-root"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./assets/js/utils.js"></script>
+  <script src="./assets/js/api.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/auth.js"></script>
+  <script src="./assets/js/dashboard.js"></script>
+  <script src="./assets/js/students.js"></script>
+  <script src="./assets/js/attendance.js"></script>
+  <script src="./assets/js/assignments.js"></script>
+  <script src="./assets/js/library.js"></script>
+  <script src="./assets/js/placement.js"></script>
+  <script src="./assets/js/notices.js"></script>
+  <script src="./assets/js/events.js"></script>
+  <script src="./assets/js/cards.js"></script>
+  <script src="./assets/js/admissions.js"></script>
+  <script src="./assets/js/automation.js"></script>
+  <script src="./assets/js/permissions.js"></script>
+  <script src="./assets/js/timetable.js"></script>
+  <script src="./assets/js/exams.js"></script>
+  <script src="./assets/js/leave.js"></script>
+  <script src="./assets/js/fees.js"></script>
+  <script src="./assets/js/messaging.js"></script>
+  <script src="./assets/js/documents.js"></script>
+  <script src="./assets/js/eventattendance.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

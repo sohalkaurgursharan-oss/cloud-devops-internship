@@ -1,0 +1,10 @@
+{
+  "name": "CampusConnect",
+  "short_name": "CampusConnect",
+  "description": "Free, self-hosted smart campus management portal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": []
+}

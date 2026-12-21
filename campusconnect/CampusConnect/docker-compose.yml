@@ -1,0 +1,34 @@
+services:
+  campusconnect:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: campusconnect-app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - DB_PATH=/app/data/campusconnect.db
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - campusconnect_data:/app/data
+      - campusconnect_uploads:/app/uploads
+      - campusconnect_backups:/app/backups
+      - campusconnect_logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  campusconnect_data:
+  campusconnect_uploads:
+  campusconnect_backups:
+  campusconnect_logs:

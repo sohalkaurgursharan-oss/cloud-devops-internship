@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusConnect - Smart Campus Management Portal Single File">
+  <title>CampusConnect | Smart Campus Management Portal</title>
+  <style>
+:root {
+  --primary: #1e3a8a;
+  --primary-dark: #172554;
+  --primary-light: #3b82f6;
+  --indigo: #4f46e5;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
+  --shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --sidebar-width: 260px;
+  --font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+a { color: var(--primary); text-decoration: none; }
+.hidden { display: none !important; }
+.view { min-height: 100vh; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 16px; border: none; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s ease;
+  background: var(--border); color: var(--text);
+}
+.btn:hover { filter: brightness(0.97); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-success { background: var(--success); color: #fff; }
+.btn-light { background: #eef2ff; color: var(--primary); }
+.btn-sm { padding: 6px 10px; font-size: 13px; }
+.btn-block { width: 100%; }
+.icon-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text); padding: 6px 8px; border-radius: 6px; }
+.icon-btn:hover { background: #f1f5f9; }
+
+/* Forms */
+.form { display: flex; flex-direction: column; gap: 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--muted); }
+input, select, textarea {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+textarea { min-height: 90px; resize: vertical; }
+.form-error { color: var(--danger); font-size: 12px; }
+
+/* Login */
+.login-wrapper {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #eef2ff 100%);
+}
+.login-card {
+  width: 100%; max-width: 440px; background: var(--surface); border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(30,58,138,.12); padding: 32px;
+}
+.brand { text-align: center; margin-bottom: 24px; }
+.brand-mark {
+  width: 56px; height: 56px; border-radius: 14px; background: var(--primary); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; margin-bottom: 10px;
+}
+.brand-mark.small { width: 36px; height: 36px; font-size: 14px; border-radius: 10px; margin-bottom: 0; }
+.brand h1 { font-size: 28px; color: var(--primary-dark); }
+.brand p { color: var(--muted); font-size: 14px; }
+.demo-credentials { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.demo-credentials h4 { font-size: 14px; margin-bottom: 8px; color: var(--primary); }
+.demo-credentials ul { list-style: none; font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+.demo-credentials .note { margin-top: 10px; font-size: 12px; color: var(--warning); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { background: #f8fafc; color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .02em; }
+tr:hover td { background: #f9fafb; }
+.table-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Cards & badges */
+.card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+.card-title { font-size: 16px; font-weight: 700; color: var(--primary-dark); }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-success { background: #d1fae5; color: #065f46; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-info { background: #e0f2fe; color: #075985; }
+.badge-muted { background: #f3f4f6; color: #374151; }
+
+/* Toasts & modals */
+.toast-container { position: fixed; top: 16px; right: 16px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: #111827; color: #fff; padding: 12px 16px; border-radius: 10px; box-shadow: var(--shadow);
+  min-width: 240px; max-width: 360px; font-size: 14px; animation: slideIn .2s ease;
+}
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+.toast.info { background: var(--primary); }
+@keyframes slideIn { from { transform: translateY(-6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(17,24,39,.45); display: flex; align-items: center; justify-content: center;
+  padding: 16px; z-index: 1500;
+}
+.modal { background: #fff; border-radius: 14px; width: 100%; max-width: 640px; max-height: 90vh; overflow: auto; box-shadow: 0 20px 40px rgba(0,0,0,.2); }
+.modal-header, .modal-footer { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.modal-footer { border-bottom: none; border-top: 1px solid var(--border); justify-content: flex-end; gap: 8px; }
+.modal-body { padding: 18px; }
+.modal-header h3 { font-size: 18px; color: var(--primary-dark); }
+
+/* Utilities */
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.toolbar input, .toolbar select { min-width: 180px; }
+.section { margin-bottom: 20px; }
+.muted { color: var(--muted); }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
+.empty-state .icon { font-size: 36px; margin-bottom: 8px; }
+.progress-bar { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--success); }
+.progress-fill.warn { background: var(--warning); }
+.progress-fill.danger { background: var(--danger); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.list { list-style: none; display: grid; gap: 10px; }
+.list-item { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.tag { font-size: 12px; color: var(--muted); }
+
+#app-shell { display: flex; min-height: 100vh; }
+.sidebar {
+  width: var(--sidebar-width); background: var(--primary-dark); color: #e5e7eb;
+  display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+}
+.sidebar-header { display: flex; align-items: center; gap: 10px; padding: 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.sidebar-header .app-name { font-weight: 700; color: #fff; font-size: 18px; }
+.sidebar-nav { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+.nav-link {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: #cbd5e1;
+  cursor: pointer; font-size: 14px; font-weight: 500; border: none; background: transparent; text-align: left; width: 100%;
+}
+.nav-link:hover, .nav-link.active { background: rgba(255,255,255,.12); color: #fff; }
+.nav-link .icon { width: 20px; text-align: center; }
+.sidebar-footer { padding: 12px; border-top: 1px solid rgba(255,255,255,.1); }
+
+.main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  height: 64px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center;
+  justify-content: space-between; padding: 0 20px; gap: 12px; position: sticky; top: 0; z-index: 10;
+}
+.topbar-title { font-size: 20px; font-weight: 700; color: var(--primary-dark); flex: 1; }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.user-badge { font-size: 13px; color: var(--muted); background: #f1f5f9; padding: 6px 10px; border-radius: 999px; }
+.content { padding: 20px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.stat-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; gap: 14px; align-items: center; }
+.stat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: #e0e7ff; color: var(--primary); }
+.stat-info h3 { font-size: 22px; color: var(--primary-dark); }
+.stat-info p { font-size: 13px; color: var(--muted); }
+
+.chart { display: grid; gap: 10px; }
+.chart-row { display: grid; grid-template-columns: 140px 1fr 50px; gap: 10px; align-items: center; font-size: 13px; }
+.chart-bar { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.chart-bar span { display: block; height: 100%; background: var(--indigo); border-radius: 999px; }
+
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.page-header h2 { font-size: 22px; color: var(--primary-dark); }
+.quick-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.calendar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.event-card { border-left: 4px solid var(--indigo); }
+.event-meta { font-size: 13px; color: var(--muted); margin: 6px 0; display: grid; gap: 2px; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: var(--primary); font-size: 12px; font-weight: 600; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters > * { flex: 1; min-width: 160px; }
+.split { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.activity-list { list-style: none; display: grid; gap: 10px; }
+.activity-list li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.activity-list li:last-child { border-bottom: none; }
+.kpi { font-weight: 700; color: var(--primary-dark); }
+.small-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+@media (max-width: 960px) {
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); transition: transform .25s ease; z-index: 100;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main-area { width: 100%; }
+  .split { grid-template-columns: 1fr; }
+  .chart-row { grid-template-columns: 110px 1fr 40px; }
+}
+@media (max-width: 640px) {
+  .content { padding: 14px; }
+  .topbar { padding: 0 12px; }
+  .topbar-title { font-size: 18px; }
+  .user-badge { display: none; }
+  .login-card { padding: 22px; }
+  .toolbar input, .toolbar select, .filters > * { min-width: 100%; }
+  th, td { padding: 10px; font-size: 13px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 420px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .page-header { flex-direction: column; align-items: stretch; }
+}
+.sidebar-backdrop { display: none; }
+@media (max-width: 960px) {
+  .sidebar-backdrop { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.3); z-index: 90; }
+  .sidebar-backdrop.hidden { display: none; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Login View -->
+    <section id="login-view" class="view">
+      <div class="login-wrapper">
+        <div class="login-card">
+          <div class="brand">
+            <div class="brand-mark">CC</div>
+            <h1>CampusConnect</h1>
+            <p>Smart Campus Management Portal</p>
+          </div>
+          <form id="login-form" class="form" novalidate>
+            <div class="form-group">
+              <label for="login-role">Role</label>
+              <select id="login-role" required>
+                <option value="">Select role</option>
+                <option value="admin">Admin</option>
+                <option value="faculty">Faculty</option>
+                <option value="student">Student</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="login-username">Username / ID</label>
+              <input type="text" id="login-username" placeholder="e.g. admin or STU2024001" required>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+          <div class="demo-credentials">
+            <h4>Demo Credentials</h4>
+            <ul>
+              <li><strong>Admin:</strong> admin / admin123</li>
+              <li><strong>Faculty:</strong> FAC001 / faculty123</li>
+              <li><strong>Student:</strong> STU2024001 / student123</li>
+            </ul>
+            <p class="note">Client-side authentication is for educational demonstration only and is not production-grade security.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main App Shell -->
+    <section id="app-shell" class="view hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="brand-mark small">CC</div>
+          <span class="app-name">CampusConnect</span>
+        </div>
+        <nav class="sidebar-nav" id="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+          <button id="reset-data-btn" class="btn btn-light btn-sm" title="Reset demo data">Reset Demo Data</button>
+        </div>
+      </aside>
+      <div class="main-area">
+        <header class="topbar">
+          <button id="menu-toggle" class="icon-btn" aria-label="Toggle menu">&#9776;</button>
+          <div class="topbar-title" id="page-title">Dashboard</div>
+          <div class="topbar-actions">
+            <span id="current-user-badge" class="user-badge"></span>
+            <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+          </div>
+        </header>
+        <main id="content" class="content"></main>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="modal-root"></div>
+
+  <script>
+(function () {
+  window.CC = window.CC || {};
+
+  CC.escapeHtml = function (str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  };
+
+  CC.formatDate = function (dateStr) {
+    if (!dateStr) return "-";
+    const d = new Date(dateStr);
+    if (Number.isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" });
+  };
+
+  CC.todayISO = function () {
+    return new Date().toISOString().slice(0, 10);
+  };
+
+  CC.uid = function (prefix) {
+    return prefix + Math.random().toString(36).slice(2, 8).toUpperCase() + Date.now().toString().slice(-4);
+  };
+
+  CC.toast = function (message, type = "info") {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+    const t = document.createElement("div");
+    t.className = `toast ${type}`;
+    t.textContent = message;
+    container.appendChild(t);
+    setTimeout(() => {
+      t.style.opacity = "0";
+      setTimeout(() => t.remove(), 250);
+    }, 3000);
+  };
+
+  CC.confirmDialog = function (message) {
+    return new Promise((resolve) => {
+      const root = document.getElementById("modal-root");
+      root.innerHTML = `
+        <div class="modal-backdrop" id="confirm-backdrop">
+          <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-header"><h3>Confirm Action</h3></div>
+            <div class="modal-body"><p>${CC.escapeHtml(message)}</p></div>
+            <div class="modal-footer">
+              <button class="btn btn-outline" id="confirm-cancel">Cancel</button>
+              <button class="btn btn-danger" id="confirm-ok">Confirm</button>
+            </div>
+          </div>
+        </div>`;
+      const close = (val) => { root.innerHTML = ""; resolve(val); };
+      root.querySelector("#confirm-cancel").onclick = () => close(false);
+      root.querySelector("#confirm-ok").onclick = () => close(true);
+      root.querySelector("#confirm-backdrop").onclick = (e) => { if (e.target.id === "confirm-backdrop") close(false); };
+    });
+  };
+
+  CC.openModal = function ({ title, bodyHtml, footerHtml, onMount }) {
+    const root = document.getElementById("modal-root");
+    root.innerHTML = `
+      <div class="modal-backdrop" id="modal-backdrop">
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h3>${CC.escapeHtml(title || "")}</h3>
+            <button class="icon-btn" id="modal-close" aria-label="Close">&times;</button>
+          </div>
+          <div class="modal-body">${bodyHtml || ""}</div>
+          ${footerHtml ? `<div class="modal-footer">${footerHtml}</div>` : ""}
+        </div>
+      </div>`;
+    const close = () => { root.innerHTML = ""; };
+    root.querySelector("#modal-close").onclick = close;
+    root.querySelector("#modal-backdrop").onclick = (e) => { if (e.target.id === "modal-backdrop") close(); };
+    if (onMount) onMount(close, root);
+    return close;
+  };
+
+  CC.closeModal = function () {
+    const root = document.getElementById("modal-root");
+    if (root) root.innerHTML = "";
+  };
+
+  CC.percent = function (part, total) {
+    if (!total) return 0;
+    return Math.round((part / total) * 100);
+  };
+
+  CC.badge = function (text, type = "muted") {
+    return `<span class="badge badge-${type}">${CC.escapeHtml(text)}</span>`;
+  };
+
+  CC.statusBadge = function (status) {
+    const map = {
+      Present: "success", Active: "success", Available: "success", Selected: "success",
+      Absent: "danger", Rejected: "danger", Issued: "warning", "Under Review": "warning",
+      Applied: "info", Shortlisted: "info", "Interview Scheduled": "info"
+    };
+    return CC.badge(status, map[status] || "muted");
+  };
+
+  CC.byId = (id) => document.getElementById(id);
+  CC.qs = (sel, root = document) => root.querySelector(sel);
+  CC.qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  CC.emptyState = function (title, subtitle) {
+    return `<div class="empty-state"><div class="icon">📂</div><h3>${CC.escapeHtml(title || "No data found")}</h3><p>${CC.escapeHtml(subtitle || "Try adjusting your filters or add new records.")}</p></div>`;
+  };
+
+  CC.required = function (value) {
+    return value !== null && value !== undefined && String(value).trim() !== "";
+  };
+
+  CC.setContent = function (html) {
+    const content = document.getElementById("content");
+    if (content) content.innerHTML = html;
+  };
+
+  CC.setPageTitle = function (title) {
+    const el = document.getElementById("page-title");
+    if (el) el.textContent = title;
+    document.title = `CampusConnect | ${title}`;
+  };
+})();
+
+</script>
+<script>
+(function () {
+  const PREFIX = "cc_";
+  const INITIALIZED_KEY = PREFIX + "initialized";
+  const SEED = {"students":[{"id":"STU2024001","name":"Aarav Sharma","email":"aarav.sharma@campus.edu","phone":"9876543210","department":"Computer Science","course":"B.Tech CSE","semester":6,"academicYear":"2023-2024","admissionDate":"2021-08-15","status":"Active"},{"id":"STU2024002","name":"Priya Patel","email":"priya.patel@campus.edu","phone":"9876543211","department":"Computer Science","course":"B.Tech CSE","semester":6,"academicYear":"2023-2024","admissionDate":"2021-08-15","status":"Active"},{"id":"STU2024003","name":"Rohan Gupta","email":"rohan.gupta@campus.edu","phone":"9876543212","department":"Electronics","course":"B.Tech ECE","semester":4,"academicYear":"2023-2024","admissionDate":"2022-08-10","status":"Active"},{"id":"STU2024004","name":"Sneha Reddy","email":"sneha.reddy@campus.edu","phone":"9876543213","department":"Electronics","course":"B.Tech ECE","semester":4,"academicYear":"2023-2024","admissionDate":"2022-08-10","status":"Active"},{"id":"STU2024005","name":"Vikram Singh","email":"vikram.singh@campus.edu","phone":"9876543214","department":"Mechanical","course":"B.Tech ME","semester":8,"academicYear":"2023-2024","admissionDate":"2020-08-12","status":"Active"},{"id":"STU2024006","name":"Ananya Iyer","email":"ananya.iyer@campus.edu","phone":"9876543215","department":"Computer Science","course":"B.Tech CSE","semester":2,"academicYear":"2023-2024","admissionDate":"2023-08-20","status":"Active"},{"id":"STU2024007","name":"Karthik Nair","email":"karthik.nair@campus.edu","phone":"9876543216","department":"Information Technology","course":"B.Tech IT","semester":6,"academicYear":"2023-2024","admissionDate":"2021-08-15","status":"Active"},{"id":"STU2024008","name":"Meera Joshi","email":"meera.joshi@campus.edu","phone":"9876543217","department":"Civil","course":"B.Tech CE","semester":4,"academicYear":"2023-2024","admissionDate":"2022-08-10","status":"Active"},{"id":"STU2024009","name":"Aditya Verma","email":"aditya.verma@campus.edu","phone":"9876543218","department":"Information Technology","course":"B.Tech IT","semester":8,"academicYear":"2023-2024","admissionDate":"2020-08-12","status":"Active"},{"id":"STU2024010","name":"Ishita Kapoor","email":"ishita.kapoor@campus.edu","phone":"9876543219","department":"Computer Science","course":"B.Tech CSE","semester":4,"academicYear":"2023-2024","admissionDate":"2022-08-10","status":"Active"},{"id":"STU2024011","name":"Rahul Das","email":"rahul.das@campus.edu","phone":"9876543220","department":"Mechanical","course":"B.Tech ME","semester":6,"academicYear":"2023-2024","admissionDate":"2021-08-15","status":"Active"},{"id":"STU2024012","name":"Nisha Menon","email":"nisha.menon@campus.edu","phone":"9876543221","department":"Electronics","course":"B.Tech ECE","semester":2,"academicYear":"2023-2024","admissionDate":"2023-08-20","status":"Active"},{"id":"STU2024013","name":"Siddharth Rao","email":"siddharth.rao@campus.edu","phone":"9876543222","department":"Civil","course":"B.Tech CE","semester":6,"academicYear":"2023-2024","admissionDate":"2021-08-15","status":"Active"},{"id":"STU2024014","name":"Kavya Pillai","email":"kavya.pillai@campus.edu","phone":"9876543223","department":"Information Technology","course":"B.Tech IT","semester":4,"academicYear":"2023-2024","admissionDate":"2022-08-10","status":"Active"},{"id":"STU2024015","name":"Manish Kumar","email":"manish.kumar@campus.edu","phone":"9876543224","department":"Computer Science","course":"B.Tech CSE","semester":8,"academicYear":"2023-2024","admissionDate":"2020-08-12","status":"Active"}],"faculty":[{"id":"FAC001","name":"Dr. Rajesh Mehta","email":"rajesh.mehta@campus.edu","phone":"9123456701","department":"Computer Science","designation":"Professor","subjects":["Data Structures","Algorithms"],"experience":15},{"id":"FAC002","name":"Prof. Sunita Kulkarni","email":"sunita.kulkarni@campus.edu","phone":"9123456702","department":"Computer Science","designation":"Associate Professor","subjects":["Database Systems","Operating Systems"],"experience":10},{"id":"FAC003","name":"Dr. Amit Banerjee","email":"amit.banerjee@campus.edu","phone":"9123456703","department":"Electronics","designation":"Professor","subjects":["Digital Electronics","Microprocessors"],"experience":12},{"id":"FAC004","name":"Prof. Neha Saxena","email":"neha.saxena@campus.edu","phone":"9123456704","department":"Information Technology","designation":"Assistant Professor","subjects":["Web Technologies","Cloud Computing"],"experience":6},{"id":"FAC005","name":"Dr. Prakash Hegde","email":"prakash.hegde@campus.edu","phone":"9123456705","department":"Mechanical","designation":"Professor","subjects":["Thermodynamics","Machine Design"],"experience":18},{"id":"FAC006","name":"Prof. Anjali Desai","email":"anjali.desai@campus.edu","phone":"9123456706","department":"Civil","designation":"Associate Professor","subjects":["Structural Analysis","Geotechnical Engineering"],"experience":9}],"departments":[{"id":"DEPT01","name":"Computer Science","code":"CSE","hod":"Dr. Rajesh Mehta","students":120},{"id":"DEPT02","name":"Electronics","code":"ECE","hod":"Dr. Amit Banerjee","students":90},{"id":"DEPT03","name":"Information Technology","code":"IT","hod":"Prof. Neha Saxena","students":80},{"id":"DEPT04","name":"Mechanical","code":"ME","hod":"Dr. Prakash Hegde","students":100},{"id":"DEPT05","name":"Civil","code":"CE","hod":"Prof. Anjali Desai","students":70}],"courses":[{"id":"CRS01","name":"B.Tech CSE","department":"Computer Science","duration":"4 Years","semesters":8},{"id":"CRS02","name":"B.Tech ECE","department":"Electronics","duration":"4 Years","semesters":8},{"id":"CRS03","name":"B.Tech IT","department":"Information Technology","duration":"4 Years","semesters":8},{"id":"CRS04","name":"B.Tech ME","department":"Mechanical","duration":"4 Years","semesters":8},{"id":"CRS05","name":"B.Tech CE","department":"Civil","duration":"4 Years","semesters":8}],"attendance":[{"id":"ATT001","studentId":"STU2024001","studentName":"Aarav Sharma","department":"Computer Science","semester":6,"subject":"Data Structures","date":"2024-03-01","status":"Present","markedBy":"FAC001"},{"id":"ATT002","studentId":"STU2024002","studentName":"Priya Patel","department":"Computer Science","semester":6,"subject":"Data Structures","date":"2024-03-01","status":"Present","markedBy":"FAC001"},{"id":"ATT003","studentId":"STU2024001","studentName":"Aarav Sharma","department":"Computer Science","semester":6,"subject":"Data Structures","date":"2024-03-04","status":"Absent","markedBy":"FAC001"},{"id":"ATT004","studentId":"STU2024002","studentName":"Priya Patel","department":"Computer Science","semester":6,"subject":"Data Structures","date":"2024-03-04","status":"Present","markedBy":"FAC001"},{"id":"ATT005","studentId":"STU2024003","studentName":"Rohan Gupta","department":"Electronics","semester":4,"subject":"Digital Electronics","date":"2024-03-01","status":"Present","markedBy":"FAC003"},{"id":"ATT006","studentId":"STU2024004","studentName":"Sneha Reddy","department":"Electronics","semester":4,"subject":"Digital Electronics","date":"2024-03-01","status":"Absent","markedBy":"FAC003"},{"id":"ATT007","studentId":"STU2024003","studentName":"Rohan Gupta","department":"Electronics","semester":4,"subject":"Digital Electronics","date":"2024-03-05","status":"Present","markedBy":"FAC003"},{"id":"ATT008","studentId":"STU2024004","studentName":"Sneha Reddy","department":"Electronics","semester":4,"subject":"Digital Electronics","date":"2024-03-05","status":"Absent","markedBy":"FAC003"},{"id":"ATT009","studentId":"STU2024010","studentName":"Ishita Kapoor","department":"Computer Science","semester":4,"subject":"Operating Systems","date":"2024-03-02","status":"Present","markedBy":"FAC002"},{"id":"ATT010","studentId":"STU2024010","studentName":"Ishita Kapoor","department":"Computer Science","semester":4,"subject":"Operating Systems","date":"2024-03-06","status":"Absent","markedBy":"FAC002"},{"id":"ATT011","studentId":"STU2024007","studentName":"Karthik Nair","department":"Information Technology","semester":6,"subject":"Web Technologies","date":"2024-03-03","status":"Present","markedBy":"FAC004"},{"id":"ATT012","studentId":"STU2024014","studentName":"Kavya Pillai","department":"Information Technology","semester":4,"subject":"Cloud Computing","date":"2024-03-03","status":"Present","markedBy":"FAC004"}],"books":[{"id":"BK001","title":"Introduction to Algorithms","author":"Thomas H. Cormen","category":"Computer Science","isbn":"9780262033848","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK002","title":"Clean Code","author":"Robert C. Martin","category":"Software Engineering","isbn":"9780132350884","status":"Issued","issuedTo":"STU2024001","issueDate":"2024-02-20","dueDate":"2024-03-20"},{"id":"BK003","title":"Operating System Concepts","author":"Abraham Silberschatz","category":"Computer Science","isbn":"9781118063330","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK004","title":"Database System Concepts","author":"Henry F. Korth","category":"Computer Science","isbn":"9780073523323","status":"Issued","issuedTo":"STU2024002","issueDate":"2024-02-10","dueDate":"2024-03-10"},{"id":"BK005","title":"Computer Networks","author":"Andrew S. Tanenbaum","category":"Networking","isbn":"9780132126953","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK006","title":"Digital Design","author":"M. Morris Mano","category":"Electronics","isbn":"9780132774208","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK007","title":"Microprocessor Architecture","author":"Jean-Loup Baer","category":"Electronics","isbn":"9780521769921","status":"Issued","issuedTo":"STU2024003","issueDate":"2024-01-15","dueDate":"2024-02-15"},{"id":"BK008","title":"Engineering Mechanics","author":"J.L. Meriam","category":"Mechanical","isbn":"9781118885840","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK009","title":"Thermodynamics: An Engineering Approach","author":"Yunus A. Cengel","category":"Mechanical","isbn":"9780073398174","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK010","title":"Structural Analysis","author":"R.C. Hibbeler","category":"Civil","isbn":"9780133942842","status":"Issued","issuedTo":"STU2024008","issueDate":"2024-03-01","dueDate":"2024-03-30"},{"id":"BK011","title":"Concrete Technology","author":"M.S. Shetty","category":"Civil","isbn":"9788121900034","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK012","title":"Cloud Computing: Concepts, Technology & Architecture","author":"Thomas Erl","category":"Information Technology","isbn":"9780133387520","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK013","title":"Web Technologies: A Computer Science Perspective","author":"Jeffrey C. Jackson","category":"Information Technology","isbn":"9780131856035","status":"Issued","issuedTo":"STU2024007","issueDate":"2024-02-25","dueDate":"2024-03-25"},{"id":"BK014","title":"Artificial Intelligence: A Modern Approach","author":"Stuart Russell","category":"Computer Science","isbn":"9780136042594","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK015","title":"Machine Learning","author":"Tom M. Mitchell","category":"Computer Science","isbn":"9780070428072","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK016","title":"Software Engineering","author":"Ian Sommerville","category":"Software Engineering","isbn":"9780133943030","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK017","title":"Signals and Systems","author":"Alan V. Oppenheim","category":"Electronics","isbn":"9780138147570","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK018","title":"Fluid Mechanics","author":"Frank M. White","category":"Mechanical","isbn":"9780073398273","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK019","title":"Surveying","author":"B.C. Punmia","category":"Civil","isbn":"9788170088530","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null},{"id":"BK020","title":"DevOps Handbook","author":"Gene Kim","category":"Information Technology","isbn":"9781942788003","status":"Available","issuedTo":null,"issueDate":null,"dueDate":null}],"internships":[{"id":"INT001","type":"Internship","company":"Infosys","title":"Software Development Intern","eligibility":"B.Tech CSE/IT, 6th semester and above, CGPA >= 7.0","skills":["Java","Spring Boot","SQL Basics"],"stipend":"INR 20,000/month","deadline":"2024-04-15","description":"Work with the enterprise application team on backend modules, bug fixes, and feature enhancements.","location":"Bengaluru","postedDate":"2024-03-01"},{"id":"INT002","type":"Job","company":"Tata Consultancy Services","title":"Assistant System Engineer","eligibility":"Final year students, all branches, no active backlogs","skills":["Programming Fundamentals","Communication","Problem Solving"],"stipend":"INR 3.36 LPA","deadline":"2024-04-20","description":"Entry-level engineering role involving software development, testing, and client support.","location":"Pan India","postedDate":"2024-03-05"},{"id":"INT003","type":"Internship","company":"Wipro","title":"Cloud & DevOps Intern","eligibility":"CSE/IT/ECE, 4th semester and above","skills":["Linux","Docker","Git","CI/CD Basics"],"stipend":"INR 15,000/month","deadline":"2024-04-10","description":"Assist the DevOps team with containerisation tasks, pipeline monitoring, and documentation.","location":"Hyderabad","postedDate":"2024-03-02"},{"id":"INT004","type":"Job","company":"Larsen & Toubro","title":"Graduate Engineer Trainee - Mechanical","eligibility":"B.Tech ME, final year, CGPA >= 6.5","skills":["CAD","Manufacturing Processes","Thermodynamics"],"stipend":"INR 4.0 LPA","deadline":"2024-04-25","description":"GET role in core mechanical projects including design, production planning, and site coordination.","location":"Chennai","postedDate":"2024-03-06"},{"id":"INT005","type":"Internship","company":"Siemens","title":"Embedded Systems Intern","eligibility":"ECE/EEE, 6th semester and above","skills":["C/C++","Microcontrollers","Embedded C"],"stipend":"INR 18,000/month","deadline":"2024-04-18","description":"Hands-on internship working on embedded firmware development and hardware testing.","location":"Pune","postedDate":"2024-03-03"},{"id":"INT006","type":"Job","company":"Accenture","title":"Associate Software Engineer","eligibility":"B.Tech all branches, 2024 batch, no backlogs","skills":["Java/Python","SDLC","Teamwork"],"stipend":"INR 4.5 LPA","deadline":"2024-04-30","description":"Work on client projects in application development, maintenance, and quality assurance.","location":"Mumbai","postedDate":"2024-03-08"},{"id":"INT007","type":"Internship","company":"Zoho Corporation","title":"Web Developer Intern","eligibility":"CSE/IT, 4th semester and above","skills":["HTML","CSS","JavaScript","REST APIs"],"stipend":"INR 22,000/month","deadline":"2024-04-12","description":"Build and enhance web application interfaces and collaborate with product teams.","location":"Chennai","postedDate":"2024-03-04"},{"id":"INT008","type":"Internship","company":"Amazon","title":"Data Analyst Intern","eligibility":"CSE/IT/ECE, 6th semester, strong analytical skills","skills":["Excel","SQL Basics","Data Visualization","Python"],"stipend":"INR 35,000/month","deadline":"2024-04-08","description":"Analyse operational data, create dashboards, and support business decision-making.","location":"Bengaluru","postedDate":"2024-03-01"},{"id":"INT009","type":"Job","company":"Shapoorji Pallonji","title":"Site Engineer - Civil","eligibility":"B.Tech CE, final year","skills":["AutoCAD","Site Management","Construction Planning"],"stipend":"INR 3.8 LPA","deadline":"2024-05-05","description":"Oversee construction site activities, quality checks, and coordination with contractors.","location":"Delhi NCR","postedDate":"2024-03-10"},{"id":"INT010","type":"Internship","company":"Intel","title":"VLSI Design Intern","eligibility":"ECE, 6th/8th semester, CGPA >= 7.5","skills":["Verilog","Digital Design","VLSI Concepts"],"stipend":"INR 30,000/month","deadline":"2024-04-22","description":"Contribute to VLSI design verification and learn industry-standard design workflows.","location":"Bengaluru","postedDate":"2024-03-07"}],"applications":[{"id":"APP001","opportunityId":"INT001","studentId":"STU2024001","studentName":"Aarav Sharma","appliedDate":"2024-03-10","status":"Shortlisted"},{"id":"APP002","opportunityId":"INT003","studentId":"STU2024007","studentName":"Karthik Nair","appliedDate":"2024-03-11","status":"Applied"},{"id":"APP003","opportunityId":"INT002","studentId":"STU2024015","studentName":"Manish Kumar","appliedDate":"2024-03-12","status":"Under Review"},{"id":"APP004","opportunityId":"INT007","studentId":"STU2024002","studentName":"Priya Patel","appliedDate":"2024-03-09","status":"Interview Scheduled"},{"id":"APP005","opportunityId":"INT004","studentId":"STU2024005","studentName":"Vikram Singh","appliedDate":"2024-03-13","status":"Applied"}],"notices":[{"id":"NTC001","title":"Mid-Semester Examination Schedule Released","category":"Examination","important":true,"content":"The mid-semester examination schedule for all departments has been published. Students are advised to check the timetable on the department notice boards and prepare accordingly.","publishedDate":"2024-03-12","publishedBy":"Admin"},{"id":"NTC002","title":"Workshop on Docker and DevOps Fundamentals","category":"Academic","important":false,"content":"A hands-on workshop on Docker, containerisation, and CI/CD basics will be conducted by the CSE department. Registration is open to all branches.","publishedDate":"2024-03-10","publishedBy":"Admin"},{"id":"NTC003","title":"Campus Placement Drive - Infosys","category":"Placement","important":true,"content":"Infosys will conduct a campus placement drive for final-year students. Eligible candidates must register through the placement portal by the deadline.","publishedDate":"2024-03-08","publishedBy":"Placement Cell"},{"id":"NTC004","title":"Library Timing Update","category":"General","important":false,"content":"The central library will remain open until 8:00 PM on weekdays during the examination period starting next week.","publishedDate":"2024-03-11","publishedBy":"Library"},{"id":"NTC005","title":"Project Submission Guidelines for Final Year","category":"Academic","important":true,"content":"Final-year students must submit their project synopsis and guide approval forms by the end of this month. Late submissions will not be accepted.","publishedDate":"2024-03-07","publishedBy":"Academic Office"},{"id":"NTC006","title":"Scholarship Application Window Open","category":"General","important":false,"content":"Applications for merit-cum-means scholarships are now open. Eligible students can submit their forms at the administrative office.","publishedDate":"2024-03-05","publishedBy":"Admin"},{"id":"NTC007","title":"Guest Lecture: Cloud Computing Trends","category":"Academic","important":false,"content":"A guest lecture on current trends in cloud computing and DevOps practices will be held in Seminar Hall A. All students are welcome.","publishedDate":"2024-03-09","publishedBy":"IT Department"},{"id":"NTC008","title":"Internal Assessment Marks Published","category":"Examination","important":false,"content":"Internal assessment marks for the current semester have been uploaded. Students should verify and report discrepancies within three days.","publishedDate":"2024-03-13","publishedBy":"Examination Cell"},{"id":"NTC009","title":"Internship Opportunities - Summer 2024","category":"Placement","important":true,"content":"Multiple summer internship opportunities have been posted on the placement portal. Students are encouraged to apply before the respective deadlines.","publishedDate":"2024-03-06","publishedBy":"Placement Cell"},{"id":"NTC010","title":"Campus Maintenance Notice","category":"General","important":false,"content":"Scheduled maintenance of the campus network will take place this Saturday from 9:00 AM to 12:00 PM. Internet services may be intermittently unavailable.","publishedDate":"2024-03-14","publishedBy":"IT Services"}],"events":[{"id":"EVT001","title":"TechFest 2024","type":"Technical","date":"2024-04-05","time":"09:00 AM","venue":"Main Auditorium","description":"Annual technical festival featuring hackathons, coding contests, robotics, and project exhibitions.","organizer":"CSE Department","registrations":["STU2024001","STU2024002"]},{"id":"EVT002","title":"Cultural Night - Spandan","type":"Cultural","date":"2024-04-12","time":"05:30 PM","venue":"Open Air Theatre","description":"An evening of music, dance, and drama performances showcasing student talent.","organizer":"Cultural Committee","registrations":[]},{"id":"EVT003","title":"Workshop: Git & GitHub Essentials","type":"Workshop","date":"2024-03-25","time":"10:00 AM","venue":"Computer Lab 2","description":"Hands-on workshop covering version control basics, branching, pull requests, and collaboration workflows.","organizer":"IT Department","registrations":["STU2024007"]},{"id":"EVT004","title":"Seminar: Career in Cloud Computing","type":"Seminar","date":"2024-03-28","time":"11:00 AM","venue":"Seminar Hall A","description":"Industry experts discuss career paths, certifications, and skills required for cloud and DevOps roles.","organizer":"Placement Cell","registrations":["STU2024001","STU2024015"]},{"id":"EVT005","title":"Inter-College Sports Meet","type":"Sports","date":"2024-04-20","time":"08:00 AM","venue":"College Sports Ground","description":"Annual sports meet with athletics, football, cricket, and volleyball competitions.","organizer":"Sports Department","registrations":[]},{"id":"EVT006","title":"AI & Machine Learning Workshop","type":"Workshop","date":"2024-04-02","time":"10:00 AM","venue":"Computer Lab 1","description":"Introductory workshop on AI concepts, machine learning workflows, and practical demonstrations.","organizer":"CSE Department","registrations":["STU2024006"]},{"id":"EVT007","title":"Entrepreneurship Seminar","type":"Seminar","date":"2024-04-08","time":"02:00 PM","venue":"Conference Room","description":"Seminar on startup ecosystems, innovation, and entrepreneurship opportunities for engineering students.","organizer":"Innovation Cell","registrations":[]},{"id":"EVT008","title":"Annual Project Expo","type":"Technical","date":"2024-04-18","time":"09:30 AM","venue":"Exhibition Hall","description":"Showcase of final-year and mini projects from all departments with faculty and industry evaluation.","organizer":"Academic Office","registrations":["STU2024005","STU2024009"]}]};
+  function key(name) { return PREFIX + name; }
+  function get(name) { try { const raw = localStorage.getItem(key(name)); return raw === null ? null : JSON.parse(raw); } catch (e) { console.error(e); return null; } }
+  function set(name, value) { localStorage.setItem(key(name), JSON.stringify(value)); return value; }
+  async function init(force = false) {
+    if (!force && localStorage.getItem(INITIALIZED_KEY) === "true") {
+      for (const name of Object.keys(SEED)) { if (get(name) === null) set(name, SEED[name]); }
+      return;
+    }
+    for (const [name, val] of Object.entries(SEED)) set(name, JSON.parse(JSON.stringify(val)));
+    localStorage.setItem(INITIALIZED_KEY, "true");
+  }
+  async function reset() {
+    Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k));
+    await init(true);
+  }
+  function getAll(name) { const d = get(name); return Array.isArray(d) ? d : []; }
+  function getById(name, id) { return getAll(name).find(i => i.id === id) || null; }
+  function add(name, item) { const items = getAll(name); items.unshift(item); set(name, items); return item; }
+  function update(name, id, updates) { const items = getAll(name); const idx = items.findIndex(i => i.id === id); if (idx === -1) return null; items[idx] = { ...items[idx], ...updates }; set(name, items); return items[idx]; }
+  function remove(name, id) { set(name, getAll(name).filter(i => i.id !== id)); return true; }
+  function upsert(name, id, record) { return getById(name, id) ? update(name, id, record) : add(name, record); }
+  window.CCStorage = { init, reset, get, set, getAll, getById, add, update, remove, upsert, DATA_FILES: {} };
+})();
+</script>
+<script>
+(function () {
+  const SESSION_KEY = "cc_session";
+
+  const demoUsers = {
+    admin: { username: "admin", password: "admin123", role: "admin", name: "System Administrator" },
+  };
+
+  function buildFacultyUsers() {
+    const faculty = CCStorage.getAll("faculty");
+    const users = {};
+    faculty.forEach(f => {
+      users[f.id] = { username: f.id, password: "faculty123", role: "faculty", name: f.name, facultyId: f.id };
+    });
+    return users;
+  }
+
+  function buildStudentUsers() {
+    const students = CCStorage.getAll("students");
+    const users = {};
+    students.forEach(s => {
+      users[s.id] = { username: s.id, password: "student123", role: "student", name: s.name, studentId: s.id };
+    });
+    return users;
+  }
+
+  function login(role, username, password) {
+    username = String(username || "").trim();
+    password = String(password || "");
+    let user = null;
+    if (role === "admin") {
+      if (username === demoUsers.admin.username && password === demoUsers.admin.password) user = demoUsers.admin;
+    } else if (role === "faculty") {
+      const fUsers = buildFacultyUsers();
+      const u = fUsers[username];
+      if (u && u.password === password) user = u;
+    } else if (role === "student") {
+      const sUsers = buildStudentUsers();
+      const u = sUsers[username];
+      if (u && u.password === password) user = u;
+    }
+    if (!user) return null;
+    const session = { role: user.role, username: user.username, name: user.name, facultyId: user.facultyId || null, studentId: user.studentId || null, loginAt: new Date().toISOString() };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    return session;
+  }
+
+  function logout() {
+    localStorage.removeItem(SESSION_KEY);
+  }
+
+  function currentUser() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+
+  function requireRole(roles) {
+    const user = currentUser();
+    if (!user) return false;
+    return roles.includes(user.role);
+  }
+
+  window.CCAuth = { login, logout, currentUser, requireRole };
+})();
+
+</script>
+<script>
+(function () {
+  function activityLog() {
+    // Derive simple recent activities from stored data
+    const notices = CCStorage.getAll("notices").slice(0, 3);
+    const apps = CCStorage.getAll("applications").slice(0, 2);
+    const events = CCStorage.getAll("events").slice(0, 2);
+    const items = [];
+    notices.forEach(n => items.push(`Notice published: ${n.title} (${CC.formatDate(n.publishedDate)})`));
+    apps.forEach(a => items.push(`${a.studentName} applied to opportunity ${a.opportunityId} (${a.status})`));
+    events.forEach(e => items.push(`Upcoming event: ${e.title} on ${CC.formatDate(e.date)}`));
+    return items.slice(0, 6);
+  }
+
+  function statCards(cards) {
+    return `<div class="stats-grid">${cards.map(c => `
+      <div class="stat-card">
+        <div class="stat-icon">${c.icon}</div>
+        <div class="stat-info"><h3>${CC.escapeHtml(c.value)}</h3><p>${CC.escapeHtml(c.label)}</p></div>
+      </div>`).join("")}</div>`;
+  }
+
+  function barChart(title, rows) {
+    const max = Math.max(1, ...rows.map(r => r.value));
+    return `<div class="card"><div class="card-header"><div class="card-title">${CC.escapeHtml(title)}</div></div>
+      <div class="chart">${rows.map(r => {
+        const pct = Math.round((r.value / max) * 100);
+        return `<div class="chart-row"><div>${CC.escapeHtml(r.label)}</div><div class="chart-bar"><span style="width:${pct}%"></span></div><div>${r.value}</div></div>`;
+      }).join("") || '<p class="muted">No data available.</p>'}</div></div>`;
+  }
+
+  function renderAdmin() {
+    CC.setPageTitle("Admin Dashboard");
+    const students = CCStorage.getAll("students");
+    const faculty = CCStorage.getAll("faculty");
+    const books = CCStorage.getAll("books");
+    const internships = CCStorage.getAll("internships");
+    const applications = CCStorage.getAll("applications");
+    const attendance = CCStorage.getAll("attendance");
+    const present = attendance.filter(a => a.status === "Present").length;
+    const attendancePct = CC.percent(present, attendance.length);
+    const availableBooks = books.filter(b => b.status === "Available").length;
+    const selected = applications.filter(a => a.status === "Selected").length;
+
+    const deptCounts = {};
+    students.forEach(s => { deptCounts[s.department] = (deptCounts[s.department] || 0) + 1; });
+    const deptRows = Object.entries(deptCounts).map(([label, value]) => ({ label, value }));
+
+    const appStatus = {};
+    applications.forEach(a => { appStatus[a.status] = (appStatus[a.status] || 0) + 1; });
+    const appRows = Object.entries(appStatus).map(([label, value]) => ({ label, value }));
+
+    const activities = activityLog().map(a => `<li>${CC.escapeHtml(a)}</li>`).join("") || '<li class="muted">No recent activities.</li>';
+    CC.setContent(`
+      ${statCards([
+        { icon: "🎓", value: students.length, label: "Total Students" },
+        { icon: "👩‍🏫", value: faculty.length, label: "Total Faculty" },
+        { icon: "🗓️", value: attendancePct + "%", label: "Attendance Overview" },
+        { icon: "📚", value: availableBooks, label: "Available Library Books" },
+        { icon: "💼", value: internships.length, label: "Active Opportunities" },
+        { icon: "✅", value: selected, label: "Placements Selected" },
+      ])}
+      <div class="split">
+        <div class="section">${barChart("Students by Department", deptRows)}</div>
+        <div class="card section">
+          <div class="card-header"><div class="card-title">Recent Activities</div></div>
+          <ul class="activity-list">${activities}</ul>
+        </div>
+      </div>
+      <div class="section">${barChart("Application Status Overview", appRows)}</div>
+    `);
+  }
+
+  function renderFaculty() {
+    CC.setPageTitle("Faculty Dashboard");
+    const user = CCAuth.currentUser();
+    const faculty = CCStorage.getById("faculty", user.facultyId);
+    const students = CCStorage.getAll("students");
+    const attendance = CCStorage.getAll("attendance");
+    const myAttendance = attendance.filter(a => a.markedBy === user.facultyId);
+    const present = myAttendance.filter(a => a.status === "Present").length;
+    const pct = CC.percent(present, myAttendance.length);
+    const deptStudents = faculty ? students.filter(s => s.department === faculty.department) : students;
+    const notices = CCStorage.getAll("notices").filter(n => ["Academic", "Examination", "General"].includes(n.category)).slice(0, 4);
+
+    CC.setContent(`
+      ${statCards([
+        { icon: "👤", value: faculty ? faculty.department : "-", label: "Department" },
+        { icon: "🎓", value: deptStudents.length, label: "Assigned Students" },
+        { icon: "📘", value: faculty ? faculty.subjects.length : 0, label: "Assigned Subjects" },
+        { icon: "🗓️", value: pct + "%", label: "Attendance Marked (Present)" },
+      ])}
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">My Subjects</div></div>
+          <ul class="list">${(faculty?.subjects || []).map(s => `<li class="list-item">${CC.escapeHtml(s)}</li>`).join("") || '<li class="muted">No subjects assigned.</li>'}</ul>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Academic Notices</div></div>
+          <ul class="list">${notices.map(n => `<li class="list-item"><strong>${CC.escapeHtml(n.title)}</strong><div class="tag">${CC.escapeHtml(n.category)} • ${CC.formatDate(n.publishedDate)}</div></li>`).join("") || '<li class="muted">No notices.</li>'}</ul>
+        </div>
+      </div>
+    `);
+  }
+
+  function renderStudent() {
+    CC.setPageTitle("Student Dashboard");
+    const user = CCAuth.currentUser();
+    const student = CCStorage.getById("students", user.studentId);
+    const attendance = CCStorage.getAll("attendance").filter(a => a.studentId === user.studentId);
+    const present = attendance.filter(a => a.status === "Present").length;
+    const pct = CC.percent(present, attendance.length);
+    const books = CCStorage.getAll("books").filter(b => b.issuedTo === user.studentId);
+    const apps = CCStorage.getAll("applications").filter(a => a.studentId === user.studentId);
+    const notices = CCStorage.getAll("notices").slice(0, 4);
+    const events = CCStorage.getAll("events").slice(0, 4);
+
+    CC.setContent(`
+      ${statCards([
+        { icon: "🎓", value: student ? student.course : "-", label: "Course" },
+        { icon: "🗓️", value: pct + "%", label: "Attendance Percentage" },
+        { icon: "📚", value: books.length, label: "Issued Books" },
+        { icon: "💼", value: apps.length, label: "Applications" },
+      ])}
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Attendance Progress</div></div>
+          <p class="muted">Overall attendance across recorded subjects</p>
+          <div class="progress-bar" style="margin:12px 0"><div class="progress-fill ${pct < 75 ? "danger" : "warn"}" style="width:${pct}%"></div></div>
+          <p><span class="kpi">${pct}%</span> ${pct < 75 ? '- Below 75% threshold' : '- Satisfactory'}</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Recent Notices</div></div>
+          <ul class="list">${notices.map(n => `<li class="list-item"><strong>${CC.escapeHtml(n.title)}</strong><div class="tag">${CC.formatDate(n.publishedDate)}</div></li>`).join("")}</ul>
+        </div>
+      </div>
+      <div class="card section">
+        <div class="card-header"><div class="card-title">Upcoming Events</div></div>
+        <ul class="list">${events.map(e => `<li class="list-item"><strong>${CC.escapeHtml(e.title)}</strong><div class="tag">${CC.escapeHtml(e.type)} • ${CC.formatDate(e.date)} • ${CC.escapeHtml(e.venue)}</div></li>`).join("")}</ul>
+      </div>
+    `);
+  }
+
+  window.CCDashboard = { renderAdmin, renderFaculty, renderStudent };
+})();
+
+</script>
+<script>
+(function () {
+  function deptOptions(selected) {
+    const depts = CCStorage.getAll("departments");
+    return `<option value="">Select department</option>` + depts.map(d => `<option value="${CC.escapeHtml(d.name)}" ${selected===d.name?"selected":""}>${CC.escapeHtml(d.name)}</option>`).join("");
+  }
+  function courseOptions(selected) {
+    const courses = CCStorage.getAll("courses");
+    return `<option value="">Select course</option>` + courses.map(c => `<option value="${CC.escapeHtml(c.name)}" ${selected===c.name?"selected":""}>${CC.escapeHtml(c.name)}</option>`).join("");
+  }
+
+  function render() {
+    if (!CCAuth.requireRole(["admin"])) return;
+    CC.setPageTitle("Student Management");
+    const state = { query: "", department: "" };
+    function draw() {
+      let students = CCStorage.getAll("students");
+      if (state.query) {
+        const q = state.query.toLowerCase();
+        students = students.filter(s => [s.id,s.name,s.email,s.course,s.department].some(v => String(v).toLowerCase().includes(q)));
+      }
+      if (state.department) students = students.filter(s => s.department === state.department);
+      const rows = students.map(s => `
+        <tr>
+          <td>${CC.escapeHtml(s.id)}</td>
+          <td>${CC.escapeHtml(s.name)}</td>
+          <td>${CC.escapeHtml(s.department)}</td>
+          <td>${CC.escapeHtml(s.course)}</td>
+          <td>${CC.escapeHtml(s.semester)}</td>
+          <td>${CC.statusBadge(s.status || "Active")}</td>
+          <td class="table-actions">
+            <button class="btn btn-sm btn-light" data-action="view" data-id="${s.id}">View</button>
+            <button class="btn btn-sm btn-outline" data-action="edit" data-id="${s.id}">Edit</button>
+            <button class="btn btn-sm btn-danger" data-action="delete" data-id="${s.id}">Delete</button>
+          </td>
+        </tr>`).join("");
+      CC.setContent(`
+        <div class="page-header">
+          <h2>Students</h2>
+          <div class="quick-actions"><button class="btn btn-primary" id="add-student-btn">+ Add Student</button></div>
+        </div>
+        <div class="card section">
+          <div class="toolbar">
+            <input type="text" id="student-search" placeholder="Search by name, ID, email..." value="${CC.escapeHtml(state.query)}">
+            <select id="student-dept-filter"><option value="">All Departments</option>${CCStorage.getAll("departments").map(d=>`<option value="${CC.escapeHtml(d.name)}" ${state.department===d.name?"selected":""}>${CC.escapeHtml(d.name)}</option>`).join("")}</select>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Course</th><th>Sem</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>${rows || `<tr><td colspan="7">${CC.emptyState("No students found", "Add a student or adjust filters.")}</td></tr>`}</tbody></table>
+          </div>
+        </div>
+        <div class="card"><div class="card-title">Student Statistics</div>
+          <p class="muted" style="margin-top:8px">Total students: <span class="kpi">${CCStorage.getAll("students").length}</span> | Showing: <span class="kpi">${students.length}</span></p>
+        </div>
+      `);
+      CC.byId("student-search").addEventListener("input", e => { state.query = e.target.value; draw(); });
+      CC.byId("student-dept-filter").addEventListener("change", e => { state.department = e.target.value; draw(); });
+      CC.byId("add-student-btn").addEventListener("click", () => openStudentForm());
+      CC.qsa('[data-action="view"]').forEach(b => b.onclick = () => viewStudent(b.dataset.id));
+      CC.qsa('[data-action="edit"]').forEach(b => b.onclick = () => openStudentForm(b.dataset.id));
+      CC.qsa('[data-action="delete"]').forEach(b => b.onclick = () => deleteStudent(b.dataset.id));
+    }
+
+    function openStudentForm(id) {
+      const existing = id ? CCStorage.getById("students", id) : null;
+      const title = existing ? "Edit Student" : "Register Student";
+      const s = existing || {};
+      CC.openModal({
+        title,
+        bodyHtml: `
+          <form id="student-form" class="form">
+            <div class="form-grid">
+              <div class="form-group"><label>Student ID</label><input name="id" value="${CC.escapeHtml(s.id||"")}" placeholder="Auto if blank" ${existing?"readonly":""}></div>
+              <div class="form-group"><label>Full Name *</label><input name="name" value="${CC.escapeHtml(s.name||"")}" required></div>
+              <div class="form-group"><label>Email *</label><input type="email" name="email" value="${CC.escapeHtml(s.email||"")}" required></div>
+              <div class="form-group"><label>Phone *</label><input name="phone" value="${CC.escapeHtml(s.phone||"")}" required pattern="[0-9]{10}"></div>
+              <div class="form-group"><label>Department *</label><select name="department" required>${deptOptions(s.department)}</select></div>
+              <div class="form-group"><label>Course *</label><select name="course" required>${courseOptions(s.course)}</select></div>
+              <div class="form-group"><label>Semester *</label><input type="number" name="semester" min="1" max="8" value="${CC.escapeHtml(s.semester||"")}" required></div>
+              <div class="form-group"><label>Academic Year *</label><input name="academicYear" placeholder="2023-2024" value="${CC.escapeHtml(s.academicYear||"")}" required></div>
+              <div class="form-group"><label>Admission Date *</label><input type="date" name="admissionDate" value="${CC.escapeHtml(s.admissionDate||"")}" required></div>
+              <div class="form-group"><label>Status</label><select name="status"><option ${s.status==="Active"?"selected":""}>Active</option><option ${s.status==="Inactive"?"selected":""}>Inactive</option></select></div>
+            </div>
+            <div id="student-form-error" class="form-error"></div>
+          </form>`,
+        footerHtml: `<button class="btn btn-outline" id="student-cancel">Cancel</button><button class="btn btn-primary" id="student-save">Save</button>`,
+        onMount: (close, root) => {
+          root.querySelector("#student-cancel").onclick = close;
+          root.querySelector("#student-save").onclick = () => {
+            const form = root.querySelector("#student-form");
+            const fd = new FormData(form);
+            const data = Object.fromEntries(fd.entries());
+            const err = root.querySelector("#student-form-error");
+            if (!data.name || !data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || !/^\d{10}$/.test(data.phone) || !data.department || !data.course || !data.semester || !data.academicYear || !data.admissionDate) {
+              err.textContent = "Please provide valid values for all required fields (valid email and 10-digit phone).";
+              return;
+            }
+            data.semester = Number(data.semester);
+            if (!data.id) data.id = "STU" + new Date().getFullYear() + String(Math.floor(Math.random()*900)+100);
+            if (!existing && CCStorage.getById("students", data.id)) { err.textContent = "Student ID already exists."; return; }
+            if (existing) CCStorage.update("students", existing.id, data); else CCStorage.add("students", data);
+            CC.toast(existing ? "Student updated." : "Student registered.", "success");
+            close(); draw();
+          };
+        }
+      });
+    }
+
+    function viewStudent(id) {
+      const s = CCStorage.getById("students", id);
+      if (!s) return;
+      CC.openModal({ title: "Student Details", bodyHtml: `
+        <div class="grid-2">
+          <div><p><strong>ID:</strong> ${CC.escapeHtml(s.id)}</p><p><strong>Name:</strong> ${CC.escapeHtml(s.name)}</p><p><strong>Email:</strong> ${CC.escapeHtml(s.email)}</p><p><strong>Phone:</strong> ${CC.escapeHtml(s.phone)}</p></div>
+          <div><p><strong>Department:</strong> ${CC.escapeHtml(s.department)}</p><p><strong>Course:</strong> ${CC.escapeHtml(s.course)}</p><p><strong>Semester:</strong> ${CC.escapeHtml(s.semester)}</p><p><strong>Academic Year:</strong> ${CC.escapeHtml(s.academicYear)}</p><p><strong>Admission:</strong> ${CC.formatDate(s.admissionDate)}</p></div>
+        </div>` });
+    }
+
+    async function deleteStudent(id) {
+      const ok = await CC.confirmDialog("Delete this student record? This is a demonstration change stored locally.");
+      if (!ok) return;
+      CCStorage.remove("students", id);
+      CC.toast("Student deleted.", "success");
+      draw();
+    }
+
+    draw();
+  }
+
+  function renderFaculty() {
+    CC.setPageTitle("Faculty Management");
+    const faculty = CCStorage.getAll("faculty");
+    CC.setContent(`
+      <div class="page-header"><h2>Faculty</h2></div>
+      <div class="card section"><div class="card-title">Faculty Directory</div><p class="muted">Faculty records are managed as sample demonstration data.</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Subjects</th><th>Experience</th></tr></thead>
+        <tbody>${faculty.map(f => `<tr><td>${CC.escapeHtml(f.id)}</td><td>${CC.escapeHtml(f.name)}</td><td>${CC.escapeHtml(f.department)}</td><td>${CC.escapeHtml(f.designation)}</td><td>${CC.escapeHtml((f.subjects||[]).join(", "))}</td><td>${CC.escapeHtml(f.experience)} yrs</td></tr>`).join("")}</tbody>
+      </table></div>`);
+  }
+
+  function renderDepartments() {
+    CC.setPageTitle("Department Management");
+    const depts = CCStorage.getAll("departments");
+    CC.setContent(`<div class="page-header"><h2>Departments</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Code</th><th>HOD</th><th>Students</th></tr></thead>
+      <tbody>${depts.map(d=>`<tr><td>${CC.escapeHtml(d.id)}</td><td>${CC.escapeHtml(d.name)}</td><td>${CC.escapeHtml(d.code)}</td><td>${CC.escapeHtml(d.hod)}</td><td>${CC.escapeHtml(d.students)}</td></tr>`).join("")}</tbody></table></div>`);
+  }
+
+  function renderCourses() {
+    CC.setPageTitle("Course Management");
+    const courses = CCStorage.getAll("courses");
+    CC.setContent(`<div class="page-header"><h2>Courses</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Duration</th><th>Semesters</th></tr></thead>
+      <tbody>${courses.map(c=>`<tr><td>${CC.escapeHtml(c.id)}</td><td>${CC.escapeHtml(c.name)}</td><td>${CC.escapeHtml(c.department)}</td><td>${CC.escapeHtml(c.duration)}</td><td>${CC.escapeHtml(c.semesters)}</td></tr>`).join("")}</tbody></table></div>`);
+  }
+
+  function renderFacultyView() {
+    CC.setPageTitle("Assigned Students");
+    const user = CCAuth.currentUser();
+    const faculty = CCStorage.getById("faculty", user.facultyId);
+    const students = CCStorage.getAll("students").filter(s => !faculty || s.department === faculty.department);
+    CC.setContent(`<div class="page-header"><h2>Assigned Students</h2></div>
+      <div class="card section"><p class="muted">Showing students from ${CC.escapeHtml(faculty?.department || "all departments")} for demonstration.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Semester</th><th>Email</th><th>Status</th></tr></thead>
+      <tbody>${students.map(s=>`<tr><td>${CC.escapeHtml(s.id)}</td><td>${CC.escapeHtml(s.name)}</td><td>${CC.escapeHtml(s.course)}</td><td>${CC.escapeHtml(s.semester)}</td><td>${CC.escapeHtml(s.email)}</td><td>${CC.statusBadge(s.status||"Active")}</td></tr>`).join("") || `<tr><td colspan="6">${CC.emptyState("No students found")}</td></tr>`}</tbody></table></div>`);
+  }
+
+  function renderStudentProfile() {
+    CC.setPageTitle("My Profile");
+    const user = CCAuth.currentUser();
+    const s = CCStorage.getById("students", user.studentId);
+    if (!s) { CC.setContent(CC.emptyState("Profile not found")); return; }
+    CC.setContent(`<div class="page-header"><h2>My Profile</h2></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Personal Information</div>
+          <p><strong>Student ID:</strong> ${CC.escapeHtml(s.id)}</p>
+          <p><strong>Name:</strong> ${CC.escapeHtml(s.name)}</p>
+          <p><strong>Email:</strong> ${CC.escapeHtml(s.email)}</p>
+          <p><strong>Phone:</strong> ${CC.escapeHtml(s.phone)}</p>
+        </div>
+        <div class="card"><div class="card-title">Academic Information</div>
+          <p><strong>Department:</strong> ${CC.escapeHtml(s.department)}</p>
+          <p><strong>Course:</strong> ${CC.escapeHtml(s.course)}</p>
+          <p><strong>Semester:</strong> ${CC.escapeHtml(s.semester)}</p>
+          <p><strong>Academic Year:</strong> ${CC.escapeHtml(s.academicYear)}</p>
+          <p><strong>Admission Date:</strong> ${CC.formatDate(s.admissionDate)}</p>
+        </div>
+      </div>`);
+  }
+
+  window.CCStudents = { render, renderFaculty, renderDepartments, renderCourses, renderFacultyView, renderStudentProfile };
+})();
+
+</script>
+<script>
+(function () {
+  function calcStudentPercentage(studentId, subject) {
+    let records = CCStorage.getAll("attendance").filter(a => a.studentId === studentId);
+    if (subject) records = records.filter(a => a.subject === subject);
+    const present = records.filter(a => a.status === "Present").length;
+    return { total: records.length, present, pct: CC.percent(present, records.length) };
+  }
+
+  function renderAdmin() {
+    CC.setPageTitle("Attendance Management");
+    const records = CCStorage.getAll("attendance");
+    const rows = records.slice(0, 100).map(a => `<tr><td>${CC.escapeHtml(a.date)}</td><td>${CC.escapeHtml(a.studentName)}</td><td>${CC.escapeHtml(a.department)}</td><td>${CC.escapeHtml(a.semester)}</td><td>${CC.escapeHtml(a.subject)}</td><td>${CC.statusBadge(a.status)}</td></tr>`).join("");
+    const low = getLowAttendanceStudents();
+    CC.setContent(`
+      <div class="page-header"><h2>Attendance Overview</h2></div>
+      <div class="grid-2 section">
+        <div class="card"><div class="card-title">Summary</div>
+          <p>Total records: <span class="kpi">${records.length}</span></p>
+          <p>Present entries: <span class="kpi">${records.filter(r=>r.status==="Present").length}</span></p>
+          <p>Students below 75%: <span class="kpi">${low.length}</span></p>
+        </div>
+        <div class="card"><div class="card-title">Students Below 75%</div>
+          <ul class="list">${low.map(s=>`<li class="list-item"><strong>${CC.escapeHtml(s.name)}</strong> (${CC.escapeHtml(s.id)}) - ${s.pct}%</li>`).join("") || '<li class="muted">None based on current records.</li>'}</ul>
+        </div>
+      </div>
+      <div class="card"><div class="card-header"><div class="card-title">Recent Attendance Records</div></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Student</th><th>Department</th><th>Sem</th><th>Subject</th><th>Status</th></tr></thead>
+        <tbody>${rows || `<tr><td colspan="6">${CC.emptyState("No attendance records")}</td></tr>`}</tbody></table></div></div>`);
+  }
+
+  function getLowAttendanceStudents() {
+    const students = CCStorage.getAll("students");
+    return students.map(s => {
+      const p = calcStudentPercentage(s.id);
+      return { ...s, pct: p.pct, total: p.total };
+    }).filter(s => s.total > 0 && s.pct < 75);
+  }
+
+  function renderFacultyMark() {
+    CC.setPageTitle("Mark Attendance");
+    const user = CCAuth.currentUser();
+    const faculty = CCStorage.getById("faculty", user.facultyId);
+    const departments = CCStorage.getAll("departments");
+    const subjects = faculty?.subjects?.length ? faculty.subjects : ["Data Structures","Operating Systems","Web Technologies"];
+    const state = { department: faculty?.department || "", semester: "", subject: subjects[0] || "", date: CC.todayISO() };
+
+    function draw() {
+      let students = CCStorage.getAll("students");
+      if (state.department) students = students.filter(s => s.department === state.department);
+      if (state.semester) students = students.filter(s => String(s.semester) === String(state.semester));
+      CC.setContent(`
+        <div class="page-header"><h2>Mark Attendance</h2></div>
+        <div class="card section">
+          <div class="form-grid">
+            <div class="form-group"><label>Department</label><select id="att-dept"><option value="">All</option>${departments.map(d=>`<option value="${CC.escapeHtml(d.name)}" ${state.department===d.name?"selected":""}>${CC.escapeHtml(d.name)}</option>`).join("")}</select></div>
+            <div class="form-group"><label>Semester</label><select id="att-sem"><option value="">All</option>${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${String(state.semester)===String(n)?"selected":""}>${n}</option>`).join("")}</select></div>
+            <div class="form-group"><label>Subject</label><select id="att-subject">${subjects.map(sub=>`<option value="${CC.escapeHtml(sub)}" ${state.subject===sub?"selected":""}>${CC.escapeHtml(sub)}</option>`).join("")}</select></div>
+            <div class="form-group"><label>Date</label><input type="date" id="att-date" value="${state.date}"></div>
+          </div>
+          <div style="margin-top:12px"><button class="btn btn-primary" id="att-save" ${students.length?"":"disabled"}>Save Attendance</button></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Students</div><span class="muted">Select present students</span></div>
+          ${students.length ? `<div class="table-wrap"><table><thead><tr><th>Present</th><th>ID</th><th>Name</th><th>Department</th><th>Sem</th></tr></thead>
+            <tbody>${students.map(s=>`<tr><td><input type="checkbox" class="att-check" data-id="${s.id}" checked></td><td>${CC.escapeHtml(s.id)}</td><td>${CC.escapeHtml(s.name)}</td><td>${CC.escapeHtml(s.department)}</td><td>${CC.escapeHtml(s.semester)}</td></tr>`).join("")}</tbody></table></div>` : CC.emptyState("No students match filters")}
+        </div>`);
+      CC.byId("att-dept").onchange = e => { state.department = e.target.value; draw(); };
+      CC.byId("att-sem").onchange = e => { state.semester = e.target.value; draw(); };
+      CC.byId("att-subject").onchange = e => { state.subject = e.target.value; };
+      CC.byId("att-date").onchange = e => { state.date = e.target.value; };
+      const save = CC.byId("att-save");
+      if (save) save.onclick = () => {
+        if (!state.subject || !state.date) { CC.toast("Please select subject and date.", "error"); return; }
+        const checks = CC.qsa(".att-check");
+        const nowRecords = CCStorage.getAll("attendance");
+        let added = 0;
+        checks.forEach(chk => {
+          const s = CCStorage.getById("students", chk.dataset.id);
+          if (!s) return;
+          // Avoid duplicate for same student/subject/date
+          const exists = nowRecords.find(r => r.studentId === s.id && r.subject === state.subject && r.date === state.date);
+          const rec = {
+            id: exists ? exists.id : CC.uid("ATT"),
+            studentId: s.id,
+            studentName: s.name,
+            department: s.department,
+            semester: s.semester,
+            subject: state.subject,
+            date: state.date,
+            status: chk.checked ? "Present" : "Absent",
+            markedBy: user.facultyId
+          };
+          if (exists) CCStorage.update("attendance", exists.id, rec); else CCStorage.add("attendance", rec);
+          added++;
+        });
+        CC.toast(`Attendance saved for ${added} students.`, "success");
+      };
+    }
+    draw();
+  }
+
+  function renderFacultyReports() {
+    CC.setPageTitle("Attendance Reports");
+    const user = CCAuth.currentUser();
+    const faculty = CCStorage.getById("faculty", user.facultyId);
+    const dept = faculty?.department;
+    let students = CCStorage.getAll("students");
+    if (dept) students = students.filter(s => s.department === dept);
+    const rows = students.map(s => {
+      const p = calcStudentPercentage(s.id);
+      return { ...s, ...p };
+    }).filter(s => s.total > 0);
+    const low = rows.filter(r => r.pct < 75);
+    CC.setContent(`
+      <div class="page-header"><h2>Attendance Reports</h2></div>
+      <div class="card section"><p class="muted">Department: <strong>${CC.escapeHtml(dept || "All")}</strong>. Students below 75% are highlighted.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>ID</th><th>Total</th><th>Present</th><th>Percentage</th><th>Status</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><td>${CC.escapeHtml(r.name)}</td><td>${CC.escapeHtml(r.id)}</td><td>${r.total}</td><td>${r.present}</td><td>${r.pct}%</td><td>${r.pct < 75 ? CC.badge("Below 75%","danger") : CC.badge("OK","success")}</td></tr>`).join("") || `<tr><td colspan="6">${CC.emptyState("No attendance data")}</td></tr>`}</tbody></table></div>
+      <div class="card section"><div class="card-title">Students Below 75%</div><ul class="list">${low.map(r=>`<li class="list-item">${CC.escapeHtml(r.name)} - ${r.pct}%</li>`).join("") || '<li class="muted">None.</li>'}</ul></div>`);
+  }
+
+  function renderFacultySubjects() {
+    CC.setPageTitle("Assigned Subjects");
+    const user = CCAuth.currentUser();
+    const faculty = CCStorage.getById("faculty", user.facultyId);
+    const subjects = faculty?.subjects || [];
+    CC.setContent(`<div class="page-header"><h2>Assigned Subjects</h2></div>
+      <div class="grid-2">${subjects.map(sub => {
+        const recs = CCStorage.getAll("attendance").filter(a => a.subject === sub && a.markedBy === user.facultyId);
+        return `<div class="card"><div class="card-title">${CC.escapeHtml(sub)}</div><p class="muted">Attendance entries recorded: ${recs.length}</p></div>`;
+      }).join("") || CC.emptyState("No subjects assigned")}</div>`);
+  }
+
+  function renderFacultyProfile() {
+    CC.setPageTitle("Faculty Profile");
+    const user = CCAuth.currentUser();
+    const f = CCStorage.getById("faculty", user.facultyId);
+    if (!f) { CC.setContent(CC.emptyState("Profile not found")); return; }
+    CC.setContent(`<div class="page-header"><h2>My Profile</h2></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Personal Details</div>
+          <p><strong>ID:</strong> ${CC.escapeHtml(f.id)}</p><p><strong>Name:</strong> ${CC.escapeHtml(f.name)}</p>
+          <p><strong>Email:</strong> ${CC.escapeHtml(f.email)}</p><p><strong>Phone:</strong> ${CC.escapeHtml(f.phone)}</p></div>
+        <div class="card"><div class="card-title">Academic Details</div>
+          <p><strong>Department:</strong> ${CC.escapeHtml(f.department)}</p><p><strong>Designation:</strong> ${CC.escapeHtml(f.designation)}</p>
+          <p><strong>Experience:</strong> ${CC.escapeHtml(f.experience)} years</p>
+          <p><strong>Subjects:</strong> ${CC.escapeHtml((f.subjects||[]).join(", "))}</p></div>
+      </div>`);
+  }
+
+  function renderStudentView() {
+    CC.setPageTitle("My Attendance");
+    const user = CCAuth.currentUser();
+    const records = CCStorage.getAll("attendance").filter(a => a.studentId === user.studentId);
+    const overall = calcStudentPercentage(user.studentId);
+    const bySubject = {};
+    records.forEach(r => { bySubject[r.subject] = bySubject[r.subject] || []; bySubject[r.subject].push(r); });
+    const subjRows = Object.entries(bySubject).map(([sub, recs]) => {
+      const present = recs.filter(r=>r.status==="Present").length;
+      const pct = CC.percent(present, recs.length);
+      return { sub, total: recs.length, present, pct };
+    });
+    CC.setContent(`
+      <div class="page-header"><h2>Attendance History</h2></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">🗓️</div><div class="stat-info"><h3>${overall.pct}%</h3><p>Overall Attendance</p></div></div>
+        <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-info"><h3>${overall.present}/${overall.total}</h3><p>Present / Total</p></div></div>
+      </div>
+      <div class="card section"><div class="card-title">Subject-wise Summary</div>
+        <div class="table-wrap"><table><thead><tr><th>Subject</th><th>Total</th><th>Present</th><th>Percentage</th></tr></thead>
+        <tbody>${subjRows.map(r=>`<tr><td>${CC.escapeHtml(r.sub)}</td><td>${r.total}</td><td>${r.present}</td><td>${r.pct}% ${r.pct<75?CC.badge("Below 75%","danger"):""}</td></tr>`).join("") || `<tr><td colspan="4">${CC.emptyState("No records")}</td></tr>`}</tbody></table></div>
+      </div>
+      <div class="card"><div class="card-title">Detailed Records</div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Subject</th><th>Status</th></tr></thead>
+        <tbody>${records.map(r=>`<tr><td>${CC.formatDate(r.date)}</td><td>${CC.escapeHtml(r.subject)}</td><td>${CC.statusBadge(r.status)}</td></tr>`).join("") || `<tr><td colspan="3">${CC.emptyState("No records")}</td></tr>`}</tbody></table></div>
+      </div>`);
+  }
+
+  window.CCAttendance = { renderAdmin, renderFacultyMark, renderFacultyReports, renderFacultySubjects, renderFacultyProfile, renderStudentView };
+})();
+
+</script>
+<script>
+(function () {
+  function computeStats(books) {
+    const total = books.length;
+    const available = books.filter(b => b.status === "Available").length;
+    const issued = books.filter(b => b.status === "Issued").length;
+    const today = CC.todayISO();
+    const overdue = books.filter(b => b.status === "Issued" && b.dueDate && b.dueDate < today).length;
+    return { total, available, issued, overdue };
+  }
+
+  function renderAdmin() {
+    CC.setPageTitle("Library Management");
+    const state = { q: "", category: "" };
+    function draw() {
+      let books = CCStorage.getAll("books");
+      const cats = [...new Set(books.map(b => b.category))];
+      if (state.q) {
+        const q = state.q.toLowerCase();
+        books = books.filter(b => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
+      }
+      if (state.category) books = books.filter(b => b.category === state.category);
+      const stats = computeStats(CCStorage.getAll("books"));
+      CC.setContent(`
+        <div class="page-header"><h2>Library Dashboard</h2></div>
+        ${`<div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-info"><h3>${stats.total}</h3><p>Total Books</p></div></div>
+          <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-info"><h3>${stats.available}</h3><p>Available</p></div></div>
+          <div class="stat-card"><div class="stat-icon">📤</div><div class="stat-info"><h3>${stats.issued}</h3><p>Issued</p></div></div>
+          <div class="stat-card"><div class="stat-icon">⏰</div><div class="stat-info"><h3>${stats.overdue}</h3><p>Overdue</p></div></div>
+        </div>`}
+        <div class="card section">
+          <div class="toolbar">
+            <input id="lib-search" placeholder="Search by title or author" value="${CC.escapeHtml(state.q)}">
+            <select id="lib-cat"><option value="">All Categories</option>${cats.map(c=>`<option value="${CC.escapeHtml(c)}" ${state.category===c?"selected":""}>${CC.escapeHtml(c)}</option>`).join("")}</select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Issued To</th><th>Due Date</th><th>Actions</th></tr></thead>
+            <tbody>${books.map(b => `<tr><td>${CC.escapeHtml(b.id)}</td><td>${CC.escapeHtml(b.title)}</td><td>${CC.escapeHtml(b.author)}</td><td>${CC.escapeHtml(b.category)}</td><td>${CC.statusBadge(b.status)}</td><td>${CC.escapeHtml(b.issuedTo||"-")}</td><td>${b.dueDate?CC.formatDate(b.dueDate):"-"}</td>
+              <td class="table-actions">
+                <button class="btn btn-sm btn-light" data-view="${b.id}">View</button>
+                ${b.status==="Available"?`<button class="btn btn-sm btn-primary" data-issue="${b.id}">Issue</button>`:`<button class="btn btn-sm btn-success" data-return="${b.id}">Return</button>`}
+              </td></tr>`).join("") || `<tr><td colspan="8">${CC.emptyState("No books found")}</td></tr>`}</tbody></table></div>
+        </div>`);
+      CC.byId("lib-search").oninput = e => { state.q = e.target.value; draw(); };
+      CC.byId("lib-cat").onchange = e => { state.category = e.target.value; draw(); };
+      CC.qsa("[data-view]").forEach(b=>b.onclick=()=>viewBook(b.dataset.view));
+      CC.qsa("[data-issue]").forEach(b=>b.onclick=()=>issueBook(b.dataset.issue, draw));
+      CC.qsa("[data-return]").forEach(b=>b.onclick=()=>returnBook(b.dataset.return, draw));
+    }
+    draw();
+  }
+
+  function renderStudent() {
+    CC.setPageTitle("Library");
+    const user = CCAuth.currentUser();
+    const state = { q: "", category: "" };
+    function draw() {
+      let books = CCStorage.getAll("books");
+      const cats = [...new Set(books.map(b => b.category))];
+      if (state.q) {
+        const q = state.q.toLowerCase();
+        books = books.filter(b => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
+      }
+      if (state.category) books = books.filter(b => b.category === state.category);
+      const myBooks = CCStorage.getAll("books").filter(b => b.issuedTo === user.studentId);
+      CC.setContent(`
+        <div class="page-header"><h2>Library Catalogue</h2></div>
+        <div class="card section"><div class="card-title">My Issued Books</div>
+          <ul class="list">${myBooks.map(b=>`<li class="list-item"><strong>${CC.escapeHtml(b.title)}</strong><div class="tag">Due: ${b.dueDate?CC.formatDate(b.dueDate):"-"} ${b.dueDate && b.dueDate < CC.todayISO() ? CC.badge("Overdue","danger"):""}</div></li>`).join("") || '<li class="muted">No issued books.</li>'}</ul></div>
+        <div class="card">
+          <div class="toolbar">
+            <input id="lib-search" placeholder="Search by title or author" value="${CC.escapeHtml(state.q)}">
+            <select id="lib-cat"><option value="">All Categories</option>${cats.map(c=>`<option value="${CC.escapeHtml(c)}" ${state.category===c?"selected":""}>${CC.escapeHtml(c)}</option>`).join("")}</select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Due Date</th><th>Action</th></tr></thead>
+            <tbody>${books.map(b=>`<tr><td>${CC.escapeHtml(b.title)}</td><td>${CC.escapeHtml(b.author)}</td><td>${CC.escapeHtml(b.category)}</td><td>${CC.statusBadge(b.status)}</td><td>${b.dueDate?CC.formatDate(b.dueDate):"-"}</td>
+              <td><button class="btn btn-sm btn-light" data-view="${b.id}">Details</button></td></tr>`).join("") || `<tr><td colspan="6">${CC.emptyState("No books found")}</td></tr>`}</tbody></table></div>
+        </div>`);
+      CC.byId("lib-search").oninput = e => { state.q = e.target.value; draw(); };
+      CC.byId("lib-cat").onchange = e => { state.category = e.target.value; draw(); };
+      CC.qsa("[data-view]").forEach(b=>b.onclick=()=>viewBook(b.dataset.view));
+    }
+    draw();
+  }
+
+  function viewBook(id) {
+    const b = CCStorage.getById("books", id);
+    if (!b) return;
+    CC.openModal({ title: b.title, bodyHtml: `
+      <p><strong>Book ID:</strong> ${CC.escapeHtml(b.id)}</p>
+      <p><strong>Author:</strong> ${CC.escapeHtml(b.author)}</p>
+      <p><strong>Category:</strong> ${CC.escapeHtml(b.category)}</p>
+      <p><strong>ISBN:</strong> ${CC.escapeHtml(b.isbn)}</p>
+      <p><strong>Status:</strong> ${CC.statusBadge(b.status)}</p>
+      <p><strong>Issued To:</strong> ${CC.escapeHtml(b.issuedTo || "-")}</p>
+      <p><strong>Issue Date:</strong> ${b.issueDate ? CC.formatDate(b.issueDate) : "-"}</p>
+      <p><strong>Due Date:</strong> ${b.dueDate ? CC.formatDate(b.dueDate) : "-"}</p>
+    `});
+  }
+
+  function issueBook(id, refresh) {
+    const students = CCStorage.getAll("students");
+    CC.openModal({
+      title: "Issue Book (Demonstration)",
+      bodyHtml: `<form id="issue-form" class="form">
+        <div class="form-group"><label>Issue to Student</label><select name="studentId" required>${students.map(s=>`<option value="${s.id}">${CC.escapeHtml(s.id)} - ${CC.escapeHtml(s.name)}</option>`).join("")}</select></div>
+        <div class="form-group"><label>Due Date</label><input type="date" name="dueDate" value="${new Date(Date.now()+14*86400000).toISOString().slice(0,10)}" required></div>
+      </form>`,
+      footerHtml: `<button class="btn btn-outline" id="issue-cancel">Cancel</button><button class="btn btn-primary" id="issue-save">Issue</button>`,
+      onMount: (close, root) => {
+        root.querySelector("#issue-cancel").onclick = close;
+        root.querySelector("#issue-save").onclick = () => {
+          const fd = new FormData(root.querySelector("#issue-form"));
+          const studentId = fd.get("studentId");
+          const dueDate = fd.get("dueDate");
+          if (!studentId || !dueDate) { CC.toast("Please fill all fields.", "error"); return; }
+          CCStorage.update("books", id, { status: "Issued", issuedTo: studentId, issueDate: CC.todayISO(), dueDate });
+          CC.toast("Book issued (demo).", "success"); close(); refresh();
+        };
+      }
+    });
+  }
+
+  async function returnBook(id, refresh) {
+    const ok = await CC.confirmDialog("Mark this book as returned?");
+    if (!ok) return;
+    CCStorage.update("books", id, { status: "Available", issuedTo: null, issueDate: null, dueDate: null });
+    CC.toast("Book returned (demo).", "success"); refresh();
+  }
+
+  window.CCLibrary = { renderAdmin, renderStudent };
+})();
+
+</script>
+<script>
+(function () {
+  const STATUSES = ["Applied","Under Review","Shortlisted","Interview Scheduled","Selected","Rejected"];
+
+  function renderAdmin() {
+    CC.setPageTitle("Placement & Internship Management");
+    const state = { q: "", type: "" };
+    function draw() {
+      let opps = CCStorage.getAll("internships");
+      if (state.q) {
+        const q = state.q.toLowerCase();
+        opps = opps.filter(o => [o.company,o.title,o.location].some(v=>String(v).toLowerCase().includes(q)));
+      }
+      if (state.type) opps = opps.filter(o => o.type === state.type);
+      const apps = CCStorage.getAll("applications");
+      const selected = apps.filter(a=>a.status==="Selected").length;
+      CC.setContent(`
+        <div class="page-header"><h2>Placements & Internships</h2><div class="quick-actions"><button class="btn btn-primary" id="add-opp">+ Add Opportunity</button></div></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">💼</div><div class="stat-info"><h3>${CCStorage.getAll("internships").length}</h3><p>Total Opportunities</p></div></div>
+          <div class="stat-card"><div class="stat-icon">📝</div><div class="stat-info"><h3>${apps.length}</h3><p>Applications</p></div></div>
+          <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-info"><h3>${selected}</h3><p>Selected</p></div></div>
+        </div>
+        <div class="card section">
+          <div class="toolbar">
+            <input id="opp-search" placeholder="Search company, title, location" value="${CC.escapeHtml(state.q)}">
+            <select id="opp-type"><option value="">All Types</option><option ${state.type==="Internship"?"selected":""}>Internship</option><option ${state.type==="Job"?"selected":""}>Job</option></select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Type</th><th>Company</th><th>Title</th><th>Deadline</th><th>Actions</th></tr></thead>
+            <tbody>${opps.map(o=>`<tr><td>${CC.badge(o.type, o.type==="Job"?"info":"muted")}</td><td>${CC.escapeHtml(o.company)}</td><td>${CC.escapeHtml(o.title)}</td><td>${CC.formatDate(o.deadline)}</td>
+              <td class="table-actions">
+                <button class="btn btn-sm btn-light" data-view="${o.id}">View</button>
+                <button class="btn btn-sm btn-outline" data-edit="${o.id}">Edit</button>
+                <button class="btn btn-sm btn-danger" data-del="${o.id}">Delete</button>
+              </td></tr>`).join("") || `<tr><td colspan="5">${CC.emptyState("No opportunities")}</td></tr>`}</tbody></table></div>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title">Applications</div></div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>Opportunity</th><th>Applied</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody>${apps.map(a=>`<tr><td>${CC.escapeHtml(a.studentName)}</td><td>${CC.escapeHtml(a.opportunityId)}</td><td>${CC.formatDate(a.appliedDate)}</td><td>${CC.statusBadge(a.status)}</td>
+              <td><select data-app="${a.id}" class="app-status">${STATUSES.map(s=>`<option ${a.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("") || `<tr><td colspan="5">${CC.emptyState("No applications")}</td></tr>`}</tbody></table></div></div>
+      `);
+      CC.byId("opp-search").oninput = e => { state.q = e.target.value; draw(); };
+      CC.byId("opp-type").onchange = e => { state.type = e.target.value; draw(); };
+      CC.byId("add-opp").onclick = () => openOppForm();
+      CC.qsa("[data-view]").forEach(b=>b.onclick=()=>viewOpp(b.dataset.view));
+      CC.qsa("[data-edit]").forEach(b=>b.onclick=()=>openOppForm(b.dataset.edit, draw));
+      CC.qsa("[data-del]").forEach(b=>b.onclick=()=>deleteOpp(b.dataset.del, draw));
+      CC.qsa(".app-status").forEach(sel=>sel.onchange=()=>{ CCStorage.update("applications", sel.dataset.app, {status: sel.value}); CC.toast("Application status updated.", "success"); draw(); });
+    }
+    draw();
+  }
+
+  function openOppForm(id, refresh) {
+    const o = id ? CCStorage.getById("internships", id) : null;
+    CC.openModal({
+      title: o ? "Edit Opportunity" : "Add Opportunity",
+      bodyHtml: `<form id="opp-form" class="form"><div class="form-grid">
+        <div class="form-group"><label>Type</label><select name="type"><option ${o?.type==="Internship"?"selected":""}>Internship</option><option ${o?.type==="Job"?"selected":""}>Job</option></select></div>
+        <div class="form-group"><label>Company *</label><input name="company" value="${CC.escapeHtml(o?.company||"")}" required></div>
+        <div class="form-group"><label>Title *</label><input name="title" value="${CC.escapeHtml(o?.title||"")}" required></div>
+        <div class="form-group"><label>Location</label><input name="location" value="${CC.escapeHtml(o?.location||"")}"></div>
+        <div class="form-group"><label>Stipend/Salary</label><input name="stipend" value="${CC.escapeHtml(o?.stipend||"")}"></div>
+        <div class="form-group"><label>Deadline *</label><input type="date" name="deadline" value="${CC.escapeHtml(o?.deadline||"")}" required></div>
+        <div class="form-group" style="grid-column:1/-1"><label>Eligibility</label><input name="eligibility" value="${CC.escapeHtml(o?.eligibility||"")}"></div>
+        <div class="form-group" style="grid-column:1/-1"><label>Required Skills (comma separated)</label><input name="skills" value="${CC.escapeHtml((o?.skills||[]).join(", "))}"></div>
+        <div class="form-group" style="grid-column:1/-1"><label>Description</label><textarea name="description">${CC.escapeHtml(o?.description||"")}</textarea></div>
+      </div><div id="opp-err" class="form-error"></div></form>`,
+      footerHtml: `<button class="btn btn-outline" id="opp-cancel">Cancel</button><button class="btn btn-primary" id="opp-save">Save</button>`,
+      onMount: (close, root) => {
+        root.querySelector("#opp-cancel").onclick = close;
+        root.querySelector("#opp-save").onclick = () => {
+          const fd = new FormData(root.querySelector("#opp-form"));
+          const data = Object.fromEntries(fd.entries());
+          if (!data.company || !data.title || !data.deadline) { root.querySelector("#opp-err").textContent = "Company, title and deadline are required."; return; }
+          data.skills = data.skills ? data.skills.split(",").map(s=>s.trim()).filter(Boolean) : [];
+          if (o) CCStorage.update("internships", o.id, data); else CCStorage.add("internships", { ...data, id: CC.uid("INT"), postedDate: CC.todayISO() });
+          CC.toast(o ? "Opportunity updated." : "Opportunity added.", "success"); close(); (refresh||renderAdmin)();
+        };
+      }
+    });
+  }
+
+  function viewOpp(id) {
+    const o = CCStorage.getById("internships", id); if (!o) return;
+    CC.openModal({ title: `${o.company} - ${o.title}`, bodyHtml: `
+      <p>${CC.badge(o.type)} <span class="tag">${CC.escapeHtml(o.location||"")}</span></p>
+      <p><strong>Eligibility:</strong> ${CC.escapeHtml(o.eligibility||"-")}</p>
+      <p><strong>Skills:</strong> ${CC.escapeHtml((o.skills||[]).join(", ")||"-")}</p>
+      <p><strong>Stipend/Salary:</strong> ${CC.escapeHtml(o.stipend||"-")}</p>
+      <p><strong>Deadline:</strong> ${CC.formatDate(o.deadline)}</p>
+      <p><strong>Description:</strong> ${CC.escapeHtml(o.description||"-")}</p>` });
+  }
+
+  async function deleteOpp(id, refresh) {
+    const ok = await CC.confirmDialog("Delete this opportunity?");
+    if (!ok) return;
+    CCStorage.remove("internships", id);
+    CC.toast("Opportunity deleted.", "success"); refresh();
+  }
+
+  function renderStudent() {
+    CC.setPageTitle("Internship & Job Opportunities");
+    const state = { q: "", type: "" };
+    function draw() {
+      let opps = CCStorage.getAll("internships");
+      if (state.q) { const q = state.q.toLowerCase(); opps = opps.filter(o => [o.company,o.title,(o.skills||[]).join(" ")].some(v=>String(v).toLowerCase().includes(q))); }
+      if (state.type) opps = opps.filter(o => o.type === state.type);
+      const user = CCAuth.currentUser();
+      const myApps = CCStorage.getAll("applications").filter(a=>a.studentId===user.studentId);
+      CC.setContent(`
+        <div class="page-header"><h2>Opportunities</h2></div>
+        <div class="card section">
+          <div class="filters">
+            <input id="s-opp-q" placeholder="Search companies, roles, skills" value="${CC.escapeHtml(state.q)}">
+            <select id="s-opp-type"><option value="">All</option><option ${state.type==="Internship"?"selected":""}>Internship</option><option ${state.type==="Job"?"selected":""}>Job</option></select>
+          </div>
+          <div class="grid-2">${opps.map(o=>{
+            const applied = myApps.some(a=>a.opportunityId===o.id);
+            return `<div class="card"><div class="card-header"><div class="card-title">${CC.escapeHtml(o.title)}</div>${CC.badge(o.type, o.type==="Job"?"info":"muted")}</div>
+              <p><strong>${CC.escapeHtml(o.company)}</strong> • ${CC.escapeHtml(o.location||"")}</p>
+              <p class="muted">Skills: ${CC.escapeHtml((o.skills||[]).join(", "))}</p>
+              <p><strong>Stipend/Salary:</strong> ${CC.escapeHtml(o.stipend||"-")}</p>
+              <p><strong>Deadline:</strong> ${CC.formatDate(o.deadline)}</p>
+              <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-sm btn-light" data-view="${o.id}">Details</button>
+                <button class="btn btn-sm btn-primary" data-apply="${o.id}" ${applied?"disabled":""}>${applied?"Applied":"Apply"}</button>
+              </div></div>`;
+          }).join("") || CC.emptyState("No opportunities found")}</div>
+        </div>`);
+      CC.byId("s-opp-q").oninput = e => { state.q = e.target.value; draw(); };
+      CC.byId("s-opp-type").onchange = e => { state.type = e.target.value; draw(); };
+      CC.qsa("[data-view]").forEach(b=>b.onclick=()=>viewOpp(b.dataset.view));
+      CC.qsa("[data-apply]").forEach(b=>b.onclick=()=>applyOpp(b.dataset.apply, draw));
+    }
+    draw();
+  }
+
+  function applyOpp(id, refresh) {
+    const user = CCAuth.currentUser();
+    const existing = CCStorage.getAll("applications").find(a=>a.opportunityId===id && a.studentId===user.studentId);
+    if (existing) { CC.toast("You have already applied.", "info"); return; }
+    CCStorage.add("applications", { id: CC.uid("APP"), opportunityId: id, studentId: user.studentId, studentName: user.name, appliedDate: CC.todayISO(), status: "Applied" });
+    CC.toast("Application submitted (demo).", "success"); refresh();
+  }
+
+  function renderStudentApplications() {
+    CC.setPageTitle("My Applications");
+    const user = CCAuth.currentUser();
+    const apps = CCStorage.getAll("applications").filter(a=>a.studentId===user.studentId);
+    const opps = CCStorage.getAll("internships");
+    CC.setContent(`<div class="page-header"><h2>Application Tracking</h2></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Opportunity</th><th>Company</th><th>Applied Date</th><th>Status</th></tr></thead>
+        <tbody>${apps.map(a=>{ const o = opps.find(x=>x.id===a.opportunityId); return `<tr><td>${CC.escapeHtml(o?.title||a.opportunityId)}</td><td>${CC.escapeHtml(o?.company||"-")}</td><td>${CC.formatDate(a.appliedDate)}</td><td>${CC.statusBadge(a.status)}</td></tr>`; }).join("") || `<tr><td colspan="4">${CC.emptyState("No applications yet","Browse opportunities and apply.")}</td></tr>`}</tbody></table></div></div>`);
+  }
+
+  window.CCPlacement = { renderAdmin, renderStudent, renderStudentApplications };
+})();
+
+</script>
+<script>
+(function () {
+  function noticeForm(n, onSave) {
+    CC.openModal({
+      title: n ? "Edit Notice" : "Create Notice",
+      bodyHtml: `<form id="notice-form" class="form"><div class="form-grid">
+        <div class="form-group" style="grid-column:1/-1"><label>Title *</label><input name="title" value="${CC.escapeHtml(n?.title||"")}" required></div>
+        <div class="form-group"><label>Category *</label><select name="category" required>${["Academic","Examination","Placement","General"].map(c=>`<option ${n?.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
+        <div class="form-group"><label>Important</label><select name="important"><option value="false" ${!n?.important?"selected":""}>No</option><option value="true" ${n?.important?"selected":""}>Yes</option></select></div>
+        <div class="form-group" style="grid-column:1/-1"><label>Content *</label><textarea name="content" required>${CC.escapeHtml(n?.content||"")}</textarea></div>
+      </div><div id="notice-err" class="form-error"></div></form>`,
+      footerHtml: `<button class="btn btn-outline" id="n-cancel">Cancel</button><button class="btn btn-primary" id="n-save">Save</button>`,
+      onMount: (close, root) => {
+        root.querySelector("#n-cancel").onclick = close;
+        root.querySelector("#n-save").onclick = () => {
+          const fd = new FormData(root.querySelector("#notice-form"));
+          const data = Object.fromEntries(fd.entries());
+          if (!data.title || !data.content) { root.querySelector("#notice-err").textContent = "Title and content are required."; return; }
+          data.important = data.important === "true";
+          if (n) CCStorage.update("notices", n.id, data); else CCStorage.add("notices", { ...data, id: CC.uid("NTC"), publishedDate: CC.todayISO(), publishedBy: (CCAuth.currentUser()||{}).name || "Admin" });
+          CC.toast(n ? "Notice updated." : "Notice published.", "success"); close(); onSave();
+        };
+      }
+    });
+  }
+
+  function renderAdmin() {
+    CC.setPageTitle("Notice Board Management");
+    const state = { q: "", category: "" };
+    function draw() {
+      let notices = CCStorage.getAll("notices");
+      if (state.q) { const q = state.q.toLowerCase(); notices = notices.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q)); }
+      if (state.category) notices = notices.filter(n => n.category === state.category);
+      CC.setContent(`
+        <div class="page-header"><h2>Notice Board</h2><button class="btn btn-primary" id="add-notice">+ Create Notice</button></div>
+        <div class="card section">
+          <div class="toolbar">
+            <input id="n-search" placeholder="Search notices" value="${CC.escapeHtml(state.q)}">
+            <select id="n-cat"><option value="">All Categories</option>${["Academic","Examination","Placement","General"].map(c=>`<option ${state.category===c?"selected":""}>${c}</option>`).join("")}</select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Important</th><th>Actions</th></tr></thead>
+            <tbody>${notices.map(n=>`<tr><td>${CC.escapeHtml(n.title)}</td><td>${CC.escapeHtml(n.category)}</td><td>${CC.formatDate(n.publishedDate)}</td><td>${n.important?CC.badge("Important","warning"):"-"}</td>
+              <td class="table-actions"><button class="btn btn-sm btn-light" data-view="${n.id}">View</button><button class="btn btn-sm btn-outline" data-edit="${n.id}">Edit</button><button class="btn btn-sm btn-danger" data-del="${n.id}">Delete</button></td></tr>`).join("") || `<tr><td colspan="5">${CC.emptyState("No notices")}</td></tr>`}</tbody></table></div>
+        </div>`);
+      CC.byId("n-search").oninput = e => { state.q = e.target.value; draw(); };
+      CC.byId("n-cat").onchange = e => { state.category = e.target.value; draw(); };
+      CC.byId("add-notice").onclick = () => noticeForm(null, draw);
+      CC.qsa("[data-view]").forEach(b=>b.onclick=()=>viewNotice(b.dataset.view));
+      CC.qsa("[data-edit]").forEach(b=>b.onclick=()=>noticeForm(CCStorage.getById("notices", b.dataset.edit), draw));
+      CC.qsa("[data-del]").forEach(b=>b.onclick=()=>deleteNotice(b.dataset.del, draw));
+    }
+    draw();
+  }
+
+  function renderReadOnly() {
+    CC.setPageTitle("Notice Board");
+    const state = { q: "", category: "" };
+    function draw() {
+      let notices = CCStorage.getAll("notices");
+      if (state.q) { const q = state.q.toLowerCase(); notices = notices.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q)); }
+      if (state.category) notices = notices.filter(n => n.category === state.category);
+      CC.setContent(`<div class="page-header"><h2>College Notices</h2></div>
+        <div class="card section"><div class="filters">
+          <input id="n-search" placeholder="Search notices" value="${CC.escapeHtml(state.q)}">
+          <select id="n-cat"><option value="">All Categories</option>${["Academic","Examination","Placement","General"].map(c=>`<option ${state.category===c?"selected":""}>${c}</option>`).join("")}</select>
+        </div>
+        <div class="list">${notices.map(n=>`<div class="list-item"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${CC.escapeHtml(n.title)}</strong>${n.important?CC.badge("Important","warning"):""}</div>
+          <div class="tag">${CC.escapeHtml(n.category)} • ${CC.formatDate(n.publishedDate)} • ${CC.escapeHtml(n.publishedBy||"")}</div><p style="margin-top:6px">${CC.escapeHtml(n.content)}</p></div>`).join("") || CC.emptyState("No notices available")}</div></div>`);
+      CC.byId("n-search").oninput = e => { state.q = e.target.value; draw(); };
+      CC.byId("n-cat").onchange = e => { state.category = e.target.value; draw(); };
+    }
+    draw();
+  }
+
+  function viewNotice(id) {
+    const n = CCStorage.getById("notices", id); if (!n) return;
+    CC.openModal({ title: n.title, bodyHtml: `<p class="tag">${CC.escapeHtml(n.category)} • ${CC.formatDate(n.publishedDate)} ${n.important?CC.badge("Important","warning"):""}</p><p style="margin-top:10px">${CC.escapeHtml(n.content)}</p>` });
+  }
+
+  async function deleteNotice(id, refresh) {
+    const ok = await CC.confirmDialog("Delete this notice?"); if (!ok) return;
+    CCStorage.remove("notices", id); CC.toast("Notice deleted.", "success"); refresh();
+  }
+
+  window.CCNotices = { renderAdmin, renderReadOnly };
+})();
+
+</script>
+<script>
+(function () {
+  function eventForm(e, onSave) {
+    CC.openModal({
+      title: e ? "Edit Event" : "Create Event",
+      bodyHtml: `<form id="event-form" class="form"><div class="form-grid">
+        <div class="form-group" style="grid-column:1/-1"><label>Title *</label><input name="title" value="${CC.escapeHtml(e?.title||"")}" required></div>
+        <div class="form-group"><label>Type *</label><select name="type">${["Workshop","Seminar","Cultural","Technical","Sports"].map(t=>`<option ${e?.type===t?"selected":""}>${t}</option>`).join("")}</select></div>
+        <div class="form-group"><label>Date *</label><input type="date" name="date" value="${CC.escapeHtml(e?.date||"")}" required></div>
+        <div class="form-group"><label>Time</label><input name="time" value="${CC.escapeHtml(e?.time||"")}" placeholder="10:00 AM"></div>
+        <div class="form-group"><label>Venue *</label><input name="venue" value="${CC.escapeHtml(e?.venue||"")}" required></div>
+        <div class="form-group"><label>Organizer</label><input name="organizer" value="${CC.escapeHtml(e?.organizer||"")}"></div>
+        <div class="form-group" style="grid-column:1/-1"><label>Description *</label><textarea name="description" required>${CC.escapeHtml(e?.description||"")}</textarea></div>
+      </div><div id="ev-err" class="form-error"></div></form>`,
+      footerHtml: `<button class="btn btn-outline" id="ev-cancel">Cancel</button><button class="btn btn-primary" id="ev-save">Save</button>`,
+      onMount: (close, root) => {
+        root.querySelector("#ev-cancel").onclick = close;
+        root.querySelector("#ev-save").onclick = () => {
+          const fd = new FormData(root.querySelector("#event-form"));
+          const data = Object.fromEntries(fd.entries());
+          if (!data.title || !data.date || !data.venue || !data.description) { root.querySelector("#ev-err").textContent = "Please fill required fields."; return; }
+          if (e) CCStorage.update("events", e.id, data); else CCStorage.add("events", { ...data, id: CC.uid("EVT"), registrations: [] });
+          CC.toast(e ? "Event updated." : "Event created.", "success"); close(); onSave();
+        };
+      }
+    });
+  }
+
+  function renderAdmin() {
+    CC.setPageTitle("Event Management");
+    function draw() {
+      const events = CCStorage.getAll("events").sort((a,b)=> (a.date||"").localeCompare(b.date||""));
+      CC.setContent(`
+        <div class="page-header"><h2>Events</h2><button class="btn btn-primary" id="add-event">+ Create Event</button></div>
+        <div class="card section"><div class="card-title">Event Calendar-style View</div>
+          <div class="calendar">${events.map(ev=>`<div class="card event-card"><div class="card-header"><div class="card-title">${CC.escapeHtml(ev.title)}</div><span class="pill">${CC.escapeHtml(ev.type)}</span></div>
+            <div class="event-meta"><div>📅 ${CC.formatDate(ev.date)} ${CC.escapeHtml(ev.time||"")}</div><div>📍 ${CC.escapeHtml(ev.venue)}</div><div>👥 ${ (ev.registrations||[]).length } registered</div></div>
+            <p class="muted">${CC.escapeHtml(ev.description)}</p>
+            <div class="table-actions" style="margin-top:10px"><button class="btn btn-sm btn-outline" data-edit="${ev.id}">Edit</button><button class="btn btn-sm btn-danger" data-del="${ev.id}">Delete</button></div>
+          </div>`).join("") || CC.emptyState("No events")}</div></div>`);
+      CC.byId("add-event").onclick = () => eventForm(null, draw);
+      CC.qsa("[data-edit]").forEach(b=>b.onclick=()=>eventForm(CCStorage.getById("events", b.dataset.edit), draw));
+      CC.qsa("[data-del]").forEach(b=>b.onclick=()=>deleteEvent(b.dataset.del, draw));
+    }
+    draw();
+  }
+
+  function renderStudent() {
+    CC.setPageTitle("Events");
+    const user = CCAuth.currentUser();
+    function draw() {
+      const events = CCStorage.getAll("events").sort((a,b)=> (a.date||"").localeCompare(b.date||""));
+      CC.setContent(`<div class="page-header"><h2>Upcoming Events</h2></div>
+        <div class="calendar">${events.map(ev=>{
+          const regs = ev.registrations || [];
+          const registered = regs.includes(user.studentId);
+          return `<div class="card event-card"><div class="card-header"><div class="card-title">${CC.escapeHtml(ev.title)}</div><span class="pill">${CC.escapeHtml(ev.type)}</span></div>
+            <div class="event-meta"><div>📅 ${CC.formatDate(ev.date)} ${CC.escapeHtml(ev.time||"")}</div><div>📍 ${CC.escapeHtml(ev.venue)}</div><div>Organizer: ${CC.escapeHtml(ev.organizer||"-")}</div></div>
+            <p>${CC.escapeHtml(ev.description)}</p>
+            <div style="margin-top:10px"><button class="btn btn-sm ${registered?"btn-success":"btn-primary"}" data-reg="${ev.id}" ${registered?"disabled":""}>${registered?"Registered":"Register"}</button></div>
+          </div>`;
+        }).join("") || CC.emptyState("No events available")}</div>`);
+      CC.qsa("[data-reg]").forEach(b=>b.onclick=()=>register(b.dataset.reg, draw));
+    }
+    draw();
+  }
+
+  function register(eventId, refresh) {
+    const user = CCAuth.currentUser();
+    const ev = CCStorage.getById("events", eventId); if (!ev) return;
+    const regs = ev.registrations || [];
+    if (regs.includes(user.studentId)) { CC.toast("Already registered.", "info"); return; }
+    regs.push(user.studentId);
+    CCStorage.update("events", eventId, { registrations: regs });
+    CC.toast("Registered for event (demo).", "success"); refresh();
+  }
+
+  async function deleteEvent(id, refresh) {
+    const ok = await CC.confirmDialog("Delete this event?"); if (!ok) return;
+    CCStorage.remove("events", id); CC.toast("Event deleted.", "success"); refresh();
+  }
+
+  window.CCEvents = { renderAdmin, renderStudent };
+})();
+
+</script>
+<script>
+(function () {
+  const routes = {
+    admin: [
+      { id: "dashboard", label: "Dashboard", icon: "🏠", render: () => CCDashboard.renderAdmin() },
+      { id: "students", label: "Students", icon: "🎓", render: () => CCStudents.render() },
+      { id: "faculty", label: "Faculty", icon: "👩‍🏫", render: () => CCStudents.renderFaculty() },
+      { id: "departments", label: "Departments", icon: "🏢", render: () => CCStudents.renderDepartments() },
+      { id: "courses", label: "Courses", icon: "📘", render: () => CCStudents.renderCourses() },
+      { id: "attendance", label: "Attendance", icon: "🗓️", render: () => CCAttendance.renderAdmin() },
+      { id: "library", label: "Library", icon: "📚", render: () => CCLibrary.renderAdmin() },
+      { id: "placement", label: "Placements", icon: "💼", render: () => CCPlacement.renderAdmin() },
+      { id: "notices", label: "Notices", icon: "📢", render: () => CCNotices.renderAdmin() },
+      { id: "events", label: "Events", icon: "🎉", render: () => CCEvents.renderAdmin() },
+    ],
+    faculty: [
+      { id: "dashboard", label: "Dashboard", icon: "🏠", render: () => CCDashboard.renderFaculty() },
+      { id: "profile", label: "My Profile", icon: "👤", render: () => CCAttendance.renderFacultyProfile() },
+      { id: "students", label: "Assigned Students", icon: "🎓", render: () => CCStudents.renderFacultyView() },
+      { id: "attendance", label: "Mark Attendance", icon: "🗓️", render: () => CCAttendance.renderFacultyMark() },
+      { id: "attendance-reports", label: "Attendance Reports", icon: "📊", render: () => CCAttendance.renderFacultyReports() },
+      { id: "subjects", label: "Assigned Subjects", icon: "📘", render: () => CCAttendance.renderFacultySubjects() },
+      { id: "notices", label: "Notices", icon: "📢", render: () => CCNotices.renderReadOnly() },
+    ],
+    student: [
+      { id: "dashboard", label: "Dashboard", icon: "🏠", render: () => CCDashboard.renderStudent() },
+      { id: "profile", label: "My Profile", icon: "👤", render: () => CCStudents.renderStudentProfile() },
+      { id: "attendance", label: "My Attendance", icon: "🗓️", render: () => CCAttendance.renderStudentView() },
+      { id: "library", label: "Library", icon: "📚", render: () => CCLibrary.renderStudent() },
+      { id: "placement", label: "Opportunities", icon: "💼", render: () => CCPlacement.renderStudent() },
+      { id: "applications", label: "My Applications", icon: "📝", render: () => CCPlacement.renderStudentApplications() },
+      { id: "notices", label: "Notices", icon: "📢", render: () => CCNotices.renderReadOnly() },
+      { id: "events", label: "Events", icon: "🎉", render: () => CCEvents.renderStudent() },
+    ]
+  };
+
+  let currentRoute = "dashboard";
+
+  function getRoutesForUser() {
+    const user = CCAuth.currentUser();
+    if (!user) return [];
+    return routes[user.role] || [];
+  }
+
+  function renderSidebar() {
+    const nav = document.getElementById("sidebar-nav");
+    const userRoutes = getRoutesForUser();
+    nav.innerHTML = userRoutes.map(r => `
+      <button class="nav-link ${r.id === currentRoute ? "active" : ""}" data-route="${r.id}">
+        <span class="icon">${r.icon}</span><span>${CC.escapeHtml(r.label)}</span>
+      </button>`).join("");
+    nav.querySelectorAll(".nav-link").forEach(btn => {
+      btn.addEventListener("click", () => navigate(btn.dataset.route));
+    });
+  }
+
+  function navigate(routeId) {
+    const userRoutes = getRoutesForUser();
+    const route = userRoutes.find(r => r.id === routeId) || userRoutes[0];
+    if (!route) return;
+    currentRoute = route.id;
+    renderSidebar();
+    try {
+      route.render();
+    } catch (e) {
+      console.error(e);
+      CC.setPageTitle(route.label);
+      CC.setContent(`<div class="card"><p class="muted">Unable to load this module. Please try again.</p></div>`);
+    }
+    closeSidebarOnMobile();
+  }
+
+  function showLogin() {
+    document.getElementById("login-view").classList.remove("hidden");
+    document.getElementById("app-shell").classList.add("hidden");
+  }
+
+  function showApp() {
+    document.getElementById("login-view").classList.add("hidden");
+    document.getElementById("app-shell").classList.remove("hidden");
+    const user = CCAuth.currentUser();
+    document.getElementById("current-user-badge").textContent = `${user.name} (${user.role})`;
+    currentRoute = "dashboard";
+    renderSidebar();
+    navigate("dashboard");
+  }
+
+  function closeSidebarOnMobile() {
+    const sidebar = document.getElementById("sidebar");
+    sidebar.classList.remove("open");
+    let backdrop = document.querySelector(".sidebar-backdrop");
+    if (backdrop) backdrop.classList.add("hidden");
+  }
+
+  function setupShellEvents() {
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      CCAuth.logout();
+      CC.toast("Logged out successfully.", "info");
+      showLogin();
+    });
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("open");
+      let backdrop = document.querySelector(".sidebar-backdrop");
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.className = "sidebar-backdrop";
+        backdrop.addEventListener("click", closeSidebarOnMobile);
+        document.body.appendChild(backdrop);
+      }
+      backdrop.classList.toggle("hidden", !sidebar.classList.contains("open"));
+    });
+    document.getElementById("reset-data-btn").addEventListener("click", async () => {
+      const ok = await CC.confirmDialog("Reset all demo data to initial sample records? This will remove demonstration changes stored in this browser.");
+      if (!ok) return;
+      await CCStorage.reset();
+      CC.toast("Demo data has been reset.", "success");
+      navigate(currentRoute);
+    });
+  }
+
+  function setupLogin() {
+    const form = document.getElementById("login-form");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const role = document.getElementById("login-role").value;
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      if (!role || !username || !password) {
+        CC.toast("Please fill in all login fields.", "error");
+        return;
+      }
+      await CCStorage.init();
+      const session = CCAuth.login(role, username, password);
+      if (!session) {
+        CC.toast("Invalid credentials for selected role.", "error");
+        return;
+      }
+      CC.toast(`Welcome, ${session.name}!`, "success");
+      showApp();
+    });
+  }
+
+  async function boot() {
+    await CCStorage.init();
+    setupLogin();
+    setupShellEvents();
+    if (CCAuth.currentUser()) showApp();
+    else showLogin();
+  }
+
+  document.addEventListener("DOMContentLoaded", boot);
+  window.CCApp = { navigate };
+})();
+
+</script>
+</body>
+</html>

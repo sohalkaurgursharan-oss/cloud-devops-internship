@@ -1,0 +1,46 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "CampusConnect API",
+    "version": "2.2.0",
+    "description": "Self-hosted, free/open-source CampusConnect REST API (basic spec; see /api-docs for runtime UI)"
+  },
+  "servers": [{ "url": "http://localhost:3000" }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  },
+  "paths": {
+    "/health": { "get": { "summary": "Health check" } },
+    "/ready": { "get": { "summary": "Readiness check" } },
+    "/api/auth/login": { "post": { "summary": "Login and obtain access/refresh tokens" } },
+    "/api/auth/refresh": { "post": { "summary": "Refresh access token" } },
+    "/api/auth/logout": { "post": { "summary": "Logout and revoke refresh token", "security": [{ "bearerAuth": [] }] } },
+    "/api/auth/me": { "get": { "summary": "Current user and powers", "security": [{ "bearerAuth": [] }] } },
+    "/api/auth/permissions": { "get": { "summary": "Role/power matrix", "security": [{ "bearerAuth": [] }] } },
+    "/api/collections/{name}": { "get": { "summary": "List records with RBAC/pagination/filter/sort", "security": [{ "bearerAuth": [] }] }, "post": { "summary": "Create record", "security": [{ "bearerAuth": [] }] } },
+    "/api/collections/{name}/{id}": { "get": { "summary": "Get record", "security": [{ "bearerAuth": [] }] }, "put": { "summary": "Update record", "security": [{ "bearerAuth": [] }] }, "delete": { "summary": "Soft delete record", "security": [{ "bearerAuth": [] }] } },
+    "/api/notifications": { "get": { "summary": "List notifications", "security": [{ "bearerAuth": [] }] } },
+    "/api/notifications/{id}/read": { "post": { "summary": "Mark notification read", "security": [{ "bearerAuth": [] }] } },
+    "/api/events/stream": { "get": { "summary": "SSE real-time stream", "security": [{ "bearerAuth": [] }] } },
+    "/api/applications/{id}/documents": { "get": { "summary": "List application documents", "security": [{ "bearerAuth": [] }] }, "post": { "summary": "Upload application document", "security": [{ "bearerAuth": [] }] } },
+    "/api/uploads/{filename}": { "get": { "summary": "Protected document download", "security": [{ "bearerAuth": [] }] } },
+    "/api/exams/{id}/results": { "post": { "summary": "Bulk record exam results", "security": [{ "bearerAuth": [] }] } },
+    "/api/results/grade-card/{studentId}": { "get": { "summary": "Student grade card", "security": [{ "bearerAuth": [] }] } },
+    "/api/results/{id}/publish": { "post": { "summary": "Publish or unpublish a result", "security": [{ "bearerAuth": [] }] } },
+    "/api/leave/{id}/review": { "post": { "summary": "Approve or reject leave request", "security": [{ "bearerAuth": [] }] } },
+    "/api/fees/{id}/pay": { "post": { "summary": "Record fee payment", "security": [{ "bearerAuth": [] }] } },
+    "/api/fees/summary/{studentId}": { "get": { "summary": "Student fee summary", "security": [{ "bearerAuth": [] }] } },
+    "/api/messages/send": { "post": { "summary": "Send internal message", "security": [{ "bearerAuth": [] }] } },
+    "/api/messages/{id}/read": { "post": { "summary": "Mark message read", "security": [{ "bearerAuth": [] }] } },
+    "/api/documents": { "post": { "summary": "Upload document to vault", "security": [{ "bearerAuth": [] }] } },
+    "/api/documents/{id}/download": { "get": { "summary": "Protected vault document download", "security": [{ "bearerAuth": [] }] } },
+    "/api/documents/{id}/verify": { "post": { "summary": "Verify or reject vault document", "security": [{ "bearerAuth": [] }] } },
+    "/api/documents/{id}": { "delete": { "summary": "Soft delete vault document", "security": [{ "bearerAuth": [] }] } },
+    "/api/events/{id}/rsvp": { "post": { "summary": "Create or update event RSVP", "security": [{ "bearerAuth": [] }] } },
+    "/api/rsvps/{id}/checkin": { "post": { "summary": "Check in or undo event check-in", "security": [{ "bearerAuth": [] }] } },
+    "/api/reports/export/{name}": { "get": { "summary": "Export collection CSV/JSON", "security": [{ "bearerAuth": [] }] } },
+    "/api/admin/backup": { "post": { "summary": "Create DB backup", "security": [{ "bearerAuth": [] }] } }
+  }
+}

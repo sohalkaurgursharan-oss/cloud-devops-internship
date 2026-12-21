@@ -1,0 +1,59 @@
+{
+  "name": "campusconnect",
+  "version": "2.1.0",
+  "description": "CampusConnect - Advanced Dynamic Smart Campus Management Portal (free, self-hosted)",
+  "main": "server.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:watch": "node scripts/build.js --watch",
+    "start": "node scripts/run.js",
+    "serve": "node server.js",
+    "dev": "node scripts/dev.js",
+    "init-db": "node -e \"require('./db').init().then(()=>{console.log('DB ready');process.exit(0)}).catch(e=>{console.error(e);process.exit(1)})\"",
+    "lint": "eslint . --ext .js",
+    "format": "prettier --write \"**/*.{js,json,md,css,html}\"",
+    "format:check": "prettier --check \"**/*.{js,json,md,css,html}\"",
+    "test": "jest --runInBand",
+    "test:api": "jest --runInBand tests/api",
+    "check": "npm run lint && npm run test",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
+    "migrate": "node -e \"require('./db').init().then(()=>{console.log('Migrations/init applied');process.exit(0)}).catch(e=>{console.error(e);process.exit(1)})\"",
+    "health": "node -e \"fetch('http://localhost:3000/health').then(r=>r.json()).then(console.log).catch(e=>{console.error(e.message);process.exit(1)})\""
+  },
+  "keywords": [
+    "campus",
+    "management",
+    "express",
+    "sqlite",
+    "devops",
+    "self-hosted"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^2.5.0",
+    "sqlite3": "^5.1.7",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.3",
+    "chokidar": "^4.0.3",
+    "esbuild": "^0.25.0",
+    "eslint": "^10.15.0",
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.9",
+    "prettier": "^3.10.1",
+    "supertest": "^7.3.2"
+  }
+}
