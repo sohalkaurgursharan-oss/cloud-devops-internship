@@ -1,115 +1,92 @@
+# Cloud Computing & DevOps Internship Portfolio
 
-<div align="center">
+Welcome to my industrial training portfolio. This repository documents my learning journey in **Cloud Computing and DevOps** at **Guru Nanak Dev Engineering College (GNDEC), Ludhiana**.
 
-# ☁️ CLOUD COMPUTING & DEVOPS
+## Student Information
 
-### INDUSTRIAL TRAINING PORTFOLIO
-
-## GURSHARAN KAUR
-
-**Computer Science and Engineering**
-
-Guru Nanak Dev Engineering College, Ludhiana
-
-📅 30 June 2026 – 25 July 2026
-
----
-
-![Cloud](https://img.shields.io/badge/Cloud_Computing-AWS-orange?style=for-the-badge)
-![Linux](https://img.shields.io/badge/Linux-Ubuntu-yellow?style=for-the-badge)
-![DevOps](https://img.shields.io/badge/DevOps-Training-blue?style=for-the-badge)
-![GitHub](https://img.shields.io/badge/GitHub-Version_Control-black?style=for-the-badge)
-
-### LEARN • PRACTICE • BUILD • DEPLOY
-
-</div>
-
----
-
-## 👩‍💻 About This Internship
-
-Welcome to my Cloud Computing and DevOps Internship Portfolio!
-
-This repository documents my 4-week training journey from 30 June 2026 to 25 July 2026.
-
-The main objective of this training was to understand cloud technologies, Linux operating systems, networking, version control, automation and application deployment.
-
-## 📚 Training Modules
-
-| Week | Topics |
+| Detail | Information |
 |---|---|
-| Week 1 | Linux, Networking and Basics |
-| Week 2 | AWS Cloud Platform |
-| Week 3 | Git, GitHub and CI/CD |
-| Week 4 | Docker and Deployment |
-| Week 5 | Container Orchestration and Automation |
-| Week 6 | Monitoring, DevSecOps and Project |
+| Student Name | Gursharan Kaur |
+| Department | Computer Science & Engineering |
+| Institution | Guru Nanak Dev Engineering College, Ludhiana |
+| Training Domain | Cloud Computing & DevOps |
+| Training Period | 30 June 2026 – 25 July 2026 |
 
-## 🛠️ Technologies Covered
+## Portfolio Website
 
-- Linux and Ubuntu
-- AWS (EC2, S3, IAM)
+**Visit the live portfolio:**  
+https://sohalkaurgursharan-oss.github.io/cloud-devops-internship/
+
+The website includes:
+- Introduction and academic background
+- Industrial training modules
+- Tools and technologies
+- Featured academic project
+- Daily internship diary
+- Project report and source-code links
+
+## Main Academic Project — CampusConnect
+
+**Project Title:** CampusConnect – A Centralized Campus Communication and Student Management System
+
+CampusConnect is a college-focused application intended to bring campus communication and student-related activities together in one platform.
+
+### Project Resources
+
+- [View CampusConnect Project Report](project-report/CampusConnect_Final.pdf)
+- [Browse CampusConnect Source Code](campusconnect-source/)
+- [Download CampusConnect Source ZIP](campusconnect-source/CampusConnect_Source.zip)
+
+*The source-code links will work after the corresponding files are uploaded to the repository.*
+
+## Internship Learning Areas
+
+- Linux fundamentals and command-line operations
+- Networking fundamentals
+- Cloud computing concepts
+- Virtualization
+- AWS fundamentals: EC2, S3 and IAM
 - Git and GitHub
-- Jenkins
-- CI/CD
-- Docker
-- Container Orchestration
-- Infrastructure Automation
-- Monitoring and DevSecOps
+- Docker and containerization
+- CI/CD concepts and Jenkins
+- DevOps practices
+- Monitoring and deployment concepts
 
-## 📅 Daily Training Diary
+## Repository Structure
 
-My daily learning activities, practical tasks and training outcomes are documented here.
+```text
+cloud-devops-internship/
+│
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+│
+├── daily-diary/
+│   ├── index.html
+│   └── DAILY_DIARY.md
+│
+├── project-report/
+│   └── CampusConnect_Final.pdf
+│
+└── campusconnect-source/
+    ├── README.md
+    ├── CampusConnect_Source.zip
+    └── (project source files)
+```
 
-➡️ [View My Daily Diary](daily-diary/DAILY_DIARY.md)
+## Daily Internship Diary
 
-## 🚀 Major Project
+The daily diary records the topics, practical exercises and learning outcomes associated with the training period.
 
-### CampusConnect
+[Open the Daily Internship Diary](daily-diary/)
 
-**A Centralized Campus Communication and Student Management System**
+## Technologies Covered
 
-CampusConnect is a digital platform designed to improve communication between students, faculty members and college administration.
-
-**Main functionalities:**
-- User authentication
-- Student information management
-- Campus announcements
-- Event management
-- Event registration
-- Notifications
-- Feedback management
-
-**Technologies:**
-- React Native
-- Node.js
-- Express.js
-- Supabase PostgreSQL
-- Firebase Cloud Messaging
-
-## 📄 Project Report
-
-My complete CampusConnect project report will be maintained in the `project-report` folder.
-
-## 🎯 Learning Objectives
-
-- Understand Linux and networking fundamentals.
-- Explore cloud services using AWS.
-- Learn version control using Git and GitHub.
-- Understand CI/CD automation.
-- Explore Docker and containerization.
-- Understand infrastructure automation.
-- Learn monitoring and DevSecOps fundamentals.
+Linux · AWS · Git · GitHub · Docker · Jenkins · CI/CD · Networking · Cloud Computing · DevOps
 
 ---
 
-<div align="center">
-
-### THANK YOU FOR VISITING MY PORTFOLIO!
-
-**Gursharan Kaur**
-
-Computer Science and Engineering  
-GNDEC, Ludhiana
-
-</div>
+**Prepared by:** Gursharan Kaur  
+**Guru Nanak Dev Engineering College, Ludhiana**  
+**Cloud Computing & DevOps Industrial Training — 2026**
